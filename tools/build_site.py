@@ -236,6 +236,7 @@ footer p { margin: 0; max-width: 70ch; }
 .psub li { position: relative; padding-left: 16px; color: #cfc8c8; }
 .psub strong { color: var(--text); }
 .psub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
+.release > .grp:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .release .warn { margin-top: 32px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
 .release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
 .release .warn p { margin: 0; max-width: 62ch; color: #cfc8c8; }
@@ -742,6 +743,100 @@ def patch_page():
 """ + foot()
 
 
+# The How to play page. Groups of cards, like the patch notes. `code` and **bold** work in text.
+HOWTO = {
+    "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive. Here is how a round works.",
+    "groups": [
+        {"title": "The basics", "subs": [
+            {"name": "The goal", "items": [
+                "One player is the killer. Everyone else is a hider.",
+                "Hiders try to survive until the round timer runs out. The killer tries to take them all down first.",
+            ]},
+            {"name": "Round start", "items": [
+                "Every round starts with a 30-second grace period. The killer is blind and slowed, so use it to get away and find a spot.",
+                "When the killer is released, the hunt is on.",
+            ]},
+            {"name": "Picking your side", "items": [
+                "Open the hider menu with `!classes` to pick a hider class before the round.",
+                "Open the killer menu with `!killers`, or pick a killer directly with `!killer <name>`.",
+            ]},
+        ]},
+        {"title": "Playing as a hider", "subs": [
+            {"name": "Your class", "items": [
+                "Every class has its own gear and playstyle: damage and stuns, healing, mobility or support.",
+                "Use your tools to slow the killer down, cover your friends or get out of trouble.",
+            ]},
+            {"name": "Moving", "items": [
+                "Dash to get out of reach, and use your class's movement abilities.",
+                "Press SPACE in mid-air near a wall to wall pogo off it.",
+                "Press V to shove a killer or another player in front of you.",
+            ]},
+            {"name": "Getting caught", "items": [
+                "A killer's hit downs you. You bleed out for 25 seconds, and every down costs a heart.",
+                "A teammate can pick you up. A Doctor's Medkit can revive you or let you revive yourself.",
+                "After a pick-up you can't take damage for a few seconds (willpower), so run.",
+            ]},
+            {"name": "Staying aware", "items": [
+                "Turn your flashlight on while looking down and it can flicker to warn you a killer is near. One flicker means a killer is looking right at you, two means one is within 700 units, three means both.",
+                "Don't camp. Staying in one spot for too long sets off anti-camping and gives you away.",
+            ]},
+            {"name": "Generators", "items": [
+                "On maps with generators, the round timer pauses 2 minutes after the grace period ends.",
+                "Hold E on a generator to repair it. Turn on 2 generators to start the timer again.",
+            ]},
+        ]},
+        {"title": "Playing as a killer", "subs": [
+            {"name": "Your killer", "items": [
+                "Every killer plays differently, with their own abilities and kill animations. Check the killer menu to see what yours can do.",
+                "Killers are Executioners, Pursuers or Anomalies, which changes how they take hiders down.",
+            ]},
+            {"name": "Hunting", "items": [
+                "Your primary attack hits hiders in front of you. Land hits to down them.",
+                "Use your abilities to find hiders and cut off their routes.",
+            ]},
+            {"name": "Pill health", "items": [
+                "Killers have their own health bar, called pill health, shown at the bottom of the screen.",
+                "Hiders can wear it down with weapons, and a killer who runs out is downed and stunned. The round timer also loses time.",
+            ]},
+        ]},
+        {"title": "Versus mode & ghosts", "subs": [
+            {"name": "Versus mode", "items": [
+                "Teams take turns playing killer and hiding across a series.",
+                "Points decide the winner.",
+            ]},
+            {"name": "Ghosts", "items": [
+                "In versus mode, a playable ghost supports the killer.",
+                "Ghosts deploy onto the map using Spirit. It drains while they are out, and they can retreat to recover.",
+            ]},
+        ]},
+    ],
+}
+
+
+def howto_page():
+    groups = []
+    for g in HOWTO["groups"]:
+        subs = []
+        for sub in g["subs"]:
+            items = "<ul>" + "".join(f"<li>{fmt(i)}</li>" for i in sub["items"]) + "</ul>"
+            subs.append(f'<div class="psub"><h4>{fmt(sub["name"])}</h4>{items}</div>')
+        groups.append(f'<section class="grp"><h3>{esc(g["title"])}</h3><div class="subs">{"".join(subs)}</div></section>')
+    return head("How to play - " + SITE_NAME, "How a round of Fight or Flight : Hide N Seek works, for hiders and killers.", CSS, "") + f"""
+  <main>
+    <div class="pagehead">
+      <a class="backlink" href="index.html">&larr; Back</a>
+      <h1>How to play</h1>
+      <p>{esc(HOWTO["lead"])}</p>
+    </div>
+
+    <section class="releases">
+      <article class="release">{"".join(groups)}
+      </article>
+    </section>
+  </main>
+""" + foot()
+
+
 def build(menu_path, out, class_path=None):
     T = load_tables(menu_path)
     desc = to_py(T["KILLER_DESCRIPTIONS"])
@@ -796,6 +891,12 @@ def build(menu_path, out, class_path=None):
       <p class="whylink">Wondering why there's an installer? <a href="why.html">Here's why</a>.</p>
     </div>
 
+    <section id="how">
+      <h2>How to play</h2>
+      <p>New here? Learn how a round works, for hiders and for killers.</p>
+      <div class="cta" style="margin-top:0"><a class="btn primary" href="how-to-play.html">How to play</a></div>
+    </section>
+
     <section id="killers">
       <h2>Meet the killers!</h2>
       <p>{len(names)} killers to choose from, each one playing differently. See every killer's stats and abilities.</p>
@@ -824,6 +925,8 @@ def build(menu_path, out, class_path=None):
   </main>
 """ + foot()
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(index)
+
+    open(os.path.join(out, "how-to-play.html"), "w", encoding="utf-8").write(howto_page())
 
     # ---------------- hiders page
     if hider_names:
