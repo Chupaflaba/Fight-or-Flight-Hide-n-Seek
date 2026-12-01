@@ -199,18 +199,30 @@ footer p { margin: 0; max-width: 70ch; }
 }
 /* patch notes */
 .top nav { display: flex; align-items: center; gap: 22px; }
-.release { padding: 28px 28px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
-.release + .release { margin-top: 16px; }
-.release h2 { margin: 0; font: 800 clamp(1.7rem, 5vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.jump a { padding: 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; font: 700 1rem/1 var(--display); letter-spacing: .08em; text-decoration: none; transition: border-color .15s, background .15s; }
+.jump a:hover { background: var(--panel-hot); border-color: var(--red-hot); }
+.releases { display: grid; gap: 16px; }
+.release { padding: 32px 32px 36px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; scroll-margin-top: 16px; }
+.release h2 { margin: 0; font: 800 clamp(1.9rem, 6vw, 3rem)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .release .ver { color: var(--accent); }
-.release .kind { margin: 6px 0 0; font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.release h3 { margin: 28px 0 4px; font: 700 1.3rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--ability); }
-.release p { margin: 0; max-width: 62ch; color: #cfc8c8; }
-.release .lead { margin-top: 18px; font-size: 1.05rem; }
-.release .warn { margin-top: 28px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
+.release .kind { margin: 8px 0 0; font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.release .lead { margin: 18px 0 0; max-width: 62ch; font-size: 1.05rem; color: #cfc8c8; }
+.grp { padding: 0; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 28px; }
+.grp h3 { margin: 0; font: 800 1.7rem/1.05 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ability); }
+.gintro { margin: 8px 0 0; max-width: 62ch; color: #cfc8c8; }
+.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; margin-top: 16px; }
+.sub { padding: 16px 18px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.sub h4 { margin: 0 0 6px; font: 700 1.25rem/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.sub p { margin: 0 0 8px; color: var(--muted); }
+.sub ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.sub li { position: relative; padding-left: 16px; color: #cfc8c8; }
+.sub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
+.release .warn { margin-top: 32px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
 .release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
-.release .thanks { margin-top: 24px; color: var(--text); font-weight: 600; }
-@media (max-width: 520px) { .release { padding: 20px 18px 24px; } .top nav { gap: 14px; } }
+.release .warn p { margin: 0; max-width: 62ch; color: #cfc8c8; }
+.release .thanks { margin: 24px 0 0; font-weight: 600; }
+@media (max-width: 520px) { .release { padding: 22px 16px 26px; } .top nav { gap: 14px; } .sub { padding: 14px 14px 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 """
 
@@ -259,18 +271,201 @@ def role_tag(role):
     return f'<span class="tag {esc(role.lower())}">{esc(role)}</span>' if role else ""
 
 
-# Newest first.
+# Newest first. A release has groups; a group has an optional intro and subsections; a subsection has
+# an optional name, optional text and a list of items. `code` in text becomes <code>.
 PATCHES = [
+    {
+        "version": "v0.2.0 Beta",
+        "kind": "Major Beta Update",
+        "groups": [
+            {"title": "New content", "subs": [
+                {"name": "New killer: Plushtrap", "items": [
+                    "Plushtrap is now in the killer menu with a rotating 3D preview and ability descriptions.",
+                    "Select him in the menu or with `!killer plushtrap`.",
+                    "5-star Pursuer. Base movement speed 300, pill health 300 per hider.",
+                ]},
+                {"name": "New hider class: Alien", "text": "A new support class built around the Electro-Ray. Slightly slower movement, normal durability.", "items": [
+                    "Electro-Ray: an energy weapon that damages killers.",
+                    "Vortex (G): pulls hiders toward you, with an alternate mode that pulls killers and ghosts.",
+                    "Xeno Coil (T): deploys Tesla towers that attack killers and heal nearby hiders.",
+                    "Rocket Boots (passive): fly through the air with jet propulsion.",
+                    "Custom class description and infographic, plus green Alien antennae on anyone carrying the Electro-Ray.",
+                ]},
+            ]},
+            {"title": "Killer changes & balance", "subs": [
+                {"name": "Herobrine", "items": [
+                    "Primary attack damage 45 to 35.",
+                    "Primary attacks only damage the intended target, not everyone nearby.",
+                    "Killing attacks now always trigger the proper kill animation.",
+                    "Fixed swing animation transitions and timing.",
+                    "TNT is unchanged.",
+                ]},
+                {"name": "Phantom Bonnie", "items": [
+                    "Dash damage 15 to 35.",
+                    "Primary attack damage 35 to 50.",
+                    "Hunting Bow knockback against him reduced to one-third.",
+                ]},
+                {"name": "Omnidroid", "items": [
+                    "Fixed super armor sometimes staying active forever. It now always ends, however the jump is interrupted.",
+                    "Fixed landing sometimes cancelling the jump early.",
+                    "Fixed grabbed players staying in his hand after dying.",
+                    "More accurate hitbox.",
+                ]},
+                {"name": "Slenderman", "items": [
+                    "Entanglement's maximum tether distance 450 to 600 units.",
+                    "The Gaze meter is smaller and moved so it no longer covers the round timer.",
+                    "Removed leftover Space and E prompts from Dark Grasp.",
+                ]},
+                {"name": "Warden", "items": [
+                    "Fixed his grab killing hiders who still had bleedouts remaining.",
+                    "More accurate hitbox with less empty space around the model.",
+                ]},
+                {"name": "Locust", "items": [
+                    "Fixed Channel Chaos sometimes leaving hiders permanently slowed.",
+                    "Ghosts are no longer affected by the television's slow aura.",
+                ]},
+                {"name": "Redrawn Bendy", "items": [
+                    "Fixed inconsistent camera behavior during kill animations, especially against downed hiders.",
+                ]},
+                {"name": "Retro Springtrap", "items": [
+                    "Improved axe removal: pressing E repeatedly now works as well as holding it.",
+                    "Fixed it not working for players who changed their Use key.",
+                ]},
+                {"name": "Large killers", "text": "Warden, Rolling Giant and Omnidroid.", "items": [
+                    "Better hitbox fitting for big models.",
+                    "Fixed some weapons registering hits from beyond the model.",
+                    "Hunting Bow, Boxing Gloves and the tranquilizer syringe now use more accurate model-based hit detection.",
+                ]},
+            ]},
+            {"title": "Ghost system rework", "intro": "A substantial overhaul built around a new Spirit resource.", "subs": [
+                {"name": "Spirit", "items": [
+                    "The deployment timer is replaced by a Spirit meter with a maximum of 60.",
+                    "Spirit drains while deployed and regenerates 1 per second after the deployment cooldown.",
+                    "Haunting a hider restores 15 Spirit, or 5 if the hider is already downed. It stacks on what you have, up to 60.",
+                    "Spirit can fall below zero, and you have to recover before redeploying.",
+                ]},
+                {"name": "Deployment & retreat", "items": [
+                    "25-second deployment cooldown after leaving the field. The first deployment still respects the 30-second grace period.",
+                    "New deployment countdown.",
+                    "New Retreat ability on G, available after 20 seconds deployed.",
+                    "Retreating takes 3 seconds. You are frozen, can't haunt, and Spirit stops draining. It no longer restores Spirit.",
+                    "Running out of Spirit starts the same retreat automatically.",
+                    "New retreat effect with a rune circle, contracting rings, rising energy and a glowing disappearance.",
+                ]},
+                {"name": "Ghost combat & customization", "items": [
+                    "Deployed ghosts have their own pill health. At zero they are banished instead of downed.",
+                    "Being banished or killed while deployed costs 10 Spirit.",
+                    "Subtle colored glow aura.",
+                    "Hunting Bow knockback and wall pins now work on ghosts.",
+                    "Customizable solid-colored ghost eyes, independent of body colors.",
+                    "Ghost menu previews better match the in-game look.",
+                    "Experimental option to hide ghost mouths.",
+                ]},
+            ]},
+            {"title": "Hider class changes", "subs": [
+                {"name": "Boxer", "items": [
+                    "High Guard only blocks attacks from the front and sides. Attacks from behind go straight through.",
+                    "High Guard and Footwork can't be activated during a killer's kill animation.",
+                    "Maximum block time 1.25s to 5.25s, so blocking now takes careful resource management.",
+                    "Perfect blocks must happen within 0.35s of raising the guard, and they stun the killer.",
+                    "Other blocks still stop the damage but briefly knock both players back and lock the killer's primary attack. They cost 10% of the block meter.",
+                    "Block recharge time 12s, with a 1.5s delay before it starts. A fully drained guard can't be used until it is completely recharged.",
+                    "Updated High Guard's class description.",
+                ]},
+                {"name": "Survivor", "items": [
+                    "Scout Binoculars show a dark smoke trail of where killers recently travelled, about 10 seconds of history.",
+                    "Looking straight at a killer through them shows their current pill health.",
+                    "Invisible and cloaked killers are not revealed.",
+                    "Removed the unnecessary target-name text from the binoculars.",
+                    "Taser stun 3s to 2.5s.",
+                    "Monster Energy rebalanced: duration 10s to 8s, max speed 640 to 530, speed multiplier 2x to about 1.66x.",
+                    "Fixed Monster Energy sometimes leaving players permanently faster.",
+                ]},
+                {"name": "Doctor", "items": [
+                    "Medkit healing now takes 3 seconds of holding, with a progress bar the patient can see too.",
+                    "The healer moves at half speed while healing.",
+                    "Healing cancels if the target leaves range, the healer looks away, or either player is incapacitated.",
+                    "A successful heal still restores 25 HP. Reviving teammates and self-reviving are unchanged.",
+                    "Syringe now has 3 charges.",
+                ]},
+                {"name": "Inhuman", "text": "Blink is much safer.", "items": [
+                    "Can't teleport onto the skybox or outside the map.",
+                    "Can't pass through invisible walls or gaps your body can't fit through.",
+                    "Can't climb invisible player-only collision surfaces.",
+                    "If a blink ends with you stuck in geometry, you return to where you started.",
+                    "Failed blinks don't use up the cooldown.",
+                    "Better collision checks that still allow legitimate ledge climbs.",
+                ]},
+                {"name": "Rogue", "items": [
+                    "Added the missing Rogue weapon-set file, so his Hunting Bow and movement settings reach server hosts.",
+                ]},
+            ]},
+            {"title": "General gameplay", "subs": [
+                {"name": "Killer hit registration", "items": [
+                    "Better hit detection for the ghost and for all killers, with multiple line-of-sight checks so small obstacles cause fewer misses.",
+                    "Small props and other players no longer block most attacks. Walls, closed doors and large obstacles still do.",
+                    "Warden, Omnidroid and Rolling Giant can no longer hit hiders through walls.",
+                    "Fixed hit detection for Wyst, Fredbear, The Thing, Springbonnie and Spring Freddy.",
+                    "Weapon hit detection now matches the killers' real model boundaries more closely.",
+                ]},
+                {"name": "Doors", "items": [
+                    "Seeker sprint-barging breaks doors during active rounds.",
+                    "Broken doors fly off as harmless props and stay open until the round ends or a new one starts.",
+                    "Hider door interactions are unchanged.",
+                ]},
+                {"name": "Flashlight", "items": [
+                    "New flashlight status icon above the health bar, inspired by Left 4 Dead 2. Hidden for killers, dead players and spectators.",
+                    "Your own beam is easier to see in bright areas. Adjust it with `hns_flashlight_boost` (default 3, set 0 to turn it off).",
+                ]},
+                {"name": "Danger flicker", "text": "Turn your flashlight on while looking down and it can warn you that a killer is close, with new flicker sounds and effects. 10-second cooldown between warnings.", "items": [
+                    "One flicker: a killer is looking right at you.",
+                    "Two flickers: a killer is within 700 units.",
+                    "Three flickers: both.",
+                    "No flicker: neither.",
+                ]},
+                {"name": "Seeker audio", "items": [
+                    "Seekers hear hiders switch their flashlights on and off, from anywhere, like footsteps.",
+                ]},
+            ]},
+            {"title": "UI & menu improvements", "subs": [
+                {"name": "Killer menu", "items": [
+                    "Fixed the search bar. It now searches every page, and page navigation hides while you search.",
+                    "Added Plushtrap with a rotating 3D preview.",
+                ]},
+                {"name": "Class menu", "items": [
+                    "Fixed the search bar.",
+                    "Added the Alien and its infographic.",
+                    "Updated the Survivor binocular and Boxer ability descriptions.",
+                ]},
+                {"name": "Other menus", "items": [
+                    "Hitmarker menu: the color number boxes accept keyboard input again.",
+                    "Fixed keyboard focus problems with text inputs in the main menu and its submenus.",
+                ]},
+            ]},
+            {"title": "Additional fixes", "subs": [
+                {"items": [
+                    "Fixed a revive-system bug that could reset a player's movement speed after reviving someone.",
+                    "Fixed the whole TNAF pill pack not appearing in the spawn menu.",
+                    "Fixed ghost HUD elements disappearing behind the round's blindness effect.",
+                    "Fixed several killer abilities wrongly targeting ghosts.",
+                ]},
+                {"name": "Admin tools", "items": [
+                    "`!whyimmune` (console: `hns_whyimmune`) tells you why a killer is currently immune to damage.",
+                    "`!forceghostspawn <player> [spirit]` force-deploys a ghost.",
+                ]},
+            ]},
+        ],
+    },
     {
         "version": "v0.1.0 Beta",
         "kind": "Initial release",
         "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive.",
-        "sections": [
-            ("Hider classes", "Pick a class before the round each with its own loadout and playstyle. Pick yours with the hider menu."),
-            ("20+ killers", "Every killer plays differently, with their own abilities and kill animations. Pick yours with the killer menu."),
-            ("Versus mode", "Teams take turns playing killer and hiding across a series, with points to decide the winner. Playable ghost to support killers in versus mode."),
-            ("Movement", "Dashes and class movement abilities give hiders real ways to escape and outplay the killer."),
-            ("Balance", "Killers and hiders are tuned against each other, and numbers will keep getting adjusted through the beta."),
+        "groups": [
+            {"title": "Hider classes", "intro": "Pick a class before the round each with its own loadout and playstyle. Pick yours with the hider menu."},
+            {"title": "20+ killers", "intro": "Every killer plays differently, with their own abilities and kill animations. Pick yours with the killer menu."},
+            {"title": "Versus mode", "intro": "Teams take turns playing killer and hiding across a series, with points to decide the winner. Playable ghost to support killers in versus mode."},
+            {"title": "Movement", "intro": "Dashes and class movement abilities give hiders real ways to escape and outplay the killer."},
+            {"title": "Balance", "intro": "Killers and hiders are tuned against each other, and numbers will keep getting adjusted through the beta."},
         ],
         "notice": ("Beta notice", "This is an early build, so expect bugs and rough edges. If something breaks, tell me in #bug-reports with what you were doing."),
         "thanks": "Thanks for playing!",
@@ -278,20 +473,41 @@ PATCHES = [
 ]
 
 
+def fmt(t):
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(t))
+
+
+def vid(p):
+    return "v" + re.sub(r"[^0-9]+", "-", p["version"].split()[0]).strip("-")
+
+
 def patch_page():
+    jump = "".join(f'<a href="#{vid(p)}">{esc(p["version"].split()[0])}</a>' for p in PATCHES)
     rel = []
     for p in PATCHES:
         v, _, rest = p["version"].partition(" ")
-        secs = "".join(f"<h3>{esc(h)}</h3><p>{esc(t)}</p>" for h, t in p["sections"])
-        nh, nt = p["notice"]
+        groups = []
+        for g in p["groups"]:
+            subs = []
+            for s in g.get("subs", []):
+                name = f'<h4>{fmt(s["name"])}</h4>' if s.get("name") else ""
+                text = f'<p>{fmt(s["text"])}</p>' if s.get("text") else ""
+                items = "<ul>" + "".join(f"<li>{fmt(i)}</li>" for i in s.get("items", [])) + "</ul>" if s.get("items") else ""
+                subs.append(f'<div class="sub">{name}{text}{items}</div>')
+            intro = f'<p class="gintro">{fmt(g["intro"])}</p>' if g.get("intro") else ""
+            grid = f'<div class="subs">{"".join(subs)}</div>' if subs else ""
+            groups.append(f'<section class="grp"><h3>{esc(g["title"])}</h3>{intro}{grid}</section>')
+        lead = f'<p class="lead">{esc(p["lead"])}</p>' if p.get("lead") else ""
+        tail = ""
+        if p.get("notice"):
+            tail += f'<div class="warn"><b>{esc(p["notice"][0])}</b><p>{esc(p["notice"][1])}</p></div>'
+        if p.get("thanks"):
+            tail += f'<p class="thanks">{esc(p["thanks"])}</p>'
         rel.append(f"""
-      <article class="release">
+      <article class="release" id="{vid(p)}">
         <h2><span class="ver">{esc(v)}</span> {esc(rest)}</h2>
         <p class="kind">{esc(p["kind"])}</p>
-        <p class="lead">{esc(p["lead"])}</p>
-        {secs}
-        <div class="warn"><b>{esc(nh)}</b><p>{esc(nt)}</p></div>
-        <p class="thanks">{esc(p["thanks"])}</p>
+        {lead}{"".join(groups)}{tail}
       </article>""")
     return head("Patch notes - " + SITE_NAME, "What changed in each update of Fight or Flight : Hide N Seek.", CSS, "") + f"""
   <main>
@@ -299,9 +515,10 @@ def patch_page():
       <a class="backlink" href="index.html">&larr; Back</a>
       <h1>Patch notes</h1>
       <p>What changed in each update.</p>
+      <nav class="jump" aria-label="Versions">{jump}</nav>
     </div>
 
-    <section>{"".join(rel)}
+    <section class="releases">{"".join(rel)}
     </section>
   </main>
 """ + foot()
