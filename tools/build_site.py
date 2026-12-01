@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the whole website (index, one page per killer, site.css) from the game's own killer menu.
 
-Usage:  python build_site.py "<path>\\mechanic_classes\\lua\\autorun\\client\\cl_killer_menu.lua" <output folder>
+Usage:  python build_site.py "<path>\\cl_killer_menu.lua" <output folder> ["<path>\\cl_class_menu.lua"]
 
 Everything on the killer pages (names, roles, difficulty, stats, abilities, overview) is read from
 cl_killer_menu.lua, so the site always matches the in-game menu. Spinning models are optional video files
@@ -33,6 +33,20 @@ def load_tables(path):
     lua.execute('setmetatable(_G, {__index = function() return "x" end})')
     out = {}
     for name in ("KILLER_DIFFICULTY", "KILLER_ROLES", "KILLER_DESCRIPTIONS", "KILLER_INFOGRAPHICS"):
+        out[name] = lua.eval("(function() return %s end)()" % grab(src, name))
+    return out
+
+
+HIDER_ORDER = ["survivor", "inhuman", "terrorist", "doctor", "boxer", "recon", "rogue", "alien", "juggernaut"]
+
+
+def load_class_tables(path):
+    src = open(path, encoding="utf-8", errors="replace").read()
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    lua.execute('setmetatable(_G, {__index = function() return "x" end})')
+    lua.execute("Color = function() return 0 end")
+    out = {}
+    for name in ("CLASS_DIFFICULTY", "CLASS_DESCRIPTIONS", "CLASS_INFOGRAPHICS"):
         out[name] = lua.eval("(function() return %s end)()" % grab(src, name))
     return out
 
@@ -127,6 +141,9 @@ h2 + p { margin: 0 0 28px; max-width: 58ch; color: var(--muted); }
 .tag.executioner { color: var(--role-executioner); }
 .tag.pursuer { color: var(--role-pursuer); }
 .tag.anomaly { color: var(--role-anomaly); }
+.tag.diff { color: var(--star); letter-spacing: .18em; font-size: .8rem; }
+.tag.hider { color: var(--stat); }
+.k.hk { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
 
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
@@ -725,7 +742,7 @@ def patch_page():
 """ + foot()
 
 
-def build(menu_path, out):
+def build(menu_path, out, class_path=None):
     T = load_tables(menu_path)
     desc = to_py(T["KILLER_DESCRIPTIONS"])
     roles = to_py(T["KILLER_ROLES"])
@@ -735,6 +752,33 @@ def build(menu_path, out):
     os.makedirs(os.path.join(out, "killers"), exist_ok=True)
     os.makedirs(os.path.join(out, "models"), exist_ok=True)
     open(os.path.join(out, "site.css"), "w", encoding="utf-8").write(CSS)
+
+    hider_names = []
+    hider_cards = ""
+    hider_data = None
+    if class_path:
+        CT = load_class_tables(class_path)
+        h_desc = to_py(CT["CLASS_DESCRIPTIONS"])
+        h_diff = to_py(CT["CLASS_DIFFICULTY"])
+        h_info = to_py(CT["CLASS_INFOGRAPHICS"])
+        hider_names = [k for k in HIDER_ORDER if k in h_desc] + [k for k in sorted(h_desc) if k not in HIDER_ORDER]
+        hider_data = (h_desc, h_diff, h_info)
+        hider_cards = "\n".join(
+            f'        <li><a href="hiders/{k}.html"><span class="nm">{esc(k.title())}</span>'
+            + (f'<span class="tag diff" title="Difficulty {int(h_diff.get(k, 0))} of 5">{"★" * int(h_diff.get(k, 0))}</span>' if h_diff.get(k) else "")
+            + '</a></li>'
+            for k in hider_names)
+        os.makedirs(os.path.join(out, "hiders"), exist_ok=True)
+    hiders_section = ""
+    if hider_names:
+        hiders_section = f"""    <section id="hiders">
+      <h2>Meet the hiders!</h2>
+      <p>{len(hider_names)} classes to choose from before the round, each with its own loadout and playstyle. Pick one to see their gear.</p>
+      <ul class="roster">
+{hider_cards}
+      </ul>
+    </section>
+"""
 
     # ---------------- index
     cards = "\n".join(
@@ -760,6 +804,7 @@ def build(menu_path, out):
       <div class="cta" style="margin-top:0"><a class="btn primary" href="killers.html">Meet the killers</a></div>
     </section>
 
+{hiders_section}
     <section id="install">
       <h2>Install it</h2>
       <p>The installer puts every addon straight into your Garry's Mod folder. It takes about a minute.</p>
@@ -906,11 +951,73 @@ def build(menu_path, out):
 """
         page = head(f"{n} | {SITE_NAME}", page_desc, CSS, "../") + body + foot()
         open(os.path.join(out, "killers", s + ".html"), "w", encoding="utf-8").write(page)
-    print("Built %d killer pages + index" % len(names))
+    # ---------------- hider class pages
+    if hider_data:
+        h_desc, h_diff, h_info = hider_data
+        for k in hider_names:
+            d = h_desc[k]
+            nm_title = k.title()
+            stat_rows = []
+            for line in str(d.get("stats", "")).split("\n"):
+                if ":" in line:
+                    a, b = line.split(":", 1)
+                    stat_rows.append(f'<li><span>{esc(a.strip())}</span><b>{esc(b.strip())}</b></li>')
+            items = []
+            for it in (to_py(d["items"]) if hasattr(d.get("items"), "items") else d.get("items", [])):
+                nm = clean(it["name"])
+                key = ""
+                m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", nm)
+                if m:
+                    nm, key = m.group(1), m.group(2)
+                if it.get("prefix") and "PASSIVE" in str(it["prefix"]).upper():
+                    key = "PASSIVE"
+                kc = "key passive" if key.strip().upper() == "PASSIVE" else "key"
+                keyhtml = f'<span class="{kc}">{esc(key.title() if key.strip().upper() == "PASSIVE" else key)}</span>' if key else ""
+                text = esc(str(it["desc"]).strip()).replace("\n\n", "<br><br>").replace("\n", "<br>")
+                items.append(f'<li><div class="an">{esc(nm)}{keyhtml}</div><p>{text}</p></li>')
+            stars_n = int(h_diff.get(k, 0) or 0)
+            stars = ""
+            if stars_n:
+                stars = ('<span class="stars" title="Difficulty %d of 5" aria-label="Difficulty %d of 5"><b>%s</b>%s<small>Difficulty</small></span>'
+                         % (stars_n, stars_n, "★" * stars_n, "★" * (5 - stars_n)))
+            paras = [x.strip() for x in str(h_info.get(k, "")).split("\n\n") if x.strip()]
+            tagline = paras[0] if paras else ""
+            overview = "".join(f"<p>{esc(clean(x))}</p>" for x in paras[1:])
+            i = hider_names.index(k)
+            prev_k = hider_names[i - 1] if i > 0 else None
+            next_k = hider_names[i + 1] if i < len(hider_names) - 1 else None
+            pager = '<nav class="pager" aria-label="More classes">'
+            pager += (f'<a href="{prev_k}.html"><small>Previous</small><b>{esc(prev_k.title())}</b></a>' if prev_k else "<span></span>")
+            pager += (f'<a class="next" href="{next_k}.html"><small>Next</small><b>{esc(next_k.title())}</b></a>' if next_k else "")
+            pager += "</nav>"
+            page_desc = (tagline + " " if tagline else "") + f"The {nm_title} hider class in {SITE_NAME}: stats and gear."
+            body = f"""
+  <main>
+    <a class="crumb" href="../index.html#hiders">&larr; All hider classes</a>
+    <article class="k hk">
+      <div>
+        <h1>{esc(nm_title)}</h1>
+        <div class="meta"><span class="tag hider">Hider</span>{stars}</div>
+        {f'<p class="tagline">{esc(clean(tagline))}</p>' if tagline else ""}
+        <ul class="stats">{"".join(stat_rows)}</ul>
+        <h2 class="abil">Gear &amp; abilities</h2>
+        <ul class="abilities">
+          {chr(10).join("          " + x for x in items).strip()}
+        </ul>
+        {f'<div class="over">{overview}</div>' if overview else ""}
+      </div>
+    </article>
+    {pager}
+  </main>
+"""
+            page = head(f"{nm_title} | {SITE_NAME}", page_desc, CSS, "../") + body + foot()
+            open(os.path.join(out, "hiders", k + ".html"), "w", encoding="utf-8").write(page)
+
+    print("Built %d killer pages, %d hider pages + index" % (len(names), len(hider_names)))
     return names
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    build(sys.argv[1], sys.argv[2])
+    build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) == 4 else None)

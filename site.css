@@ -65,6 +65,9 @@ h2 + p { margin: 0 0 28px; max-width: 58ch; color: var(--muted); }
 .tag.executioner { color: var(--role-executioner); }
 .tag.pursuer { color: var(--role-pursuer); }
 .tag.anomaly { color: var(--role-anomaly); }
+.tag.diff { color: var(--star); letter-spacing: .18em; font-size: .8rem; }
+.tag.hider { color: var(--stat); }
+.k.hk { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
 
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
