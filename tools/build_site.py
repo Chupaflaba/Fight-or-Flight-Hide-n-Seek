@@ -301,6 +301,14 @@ PATCHES = [
                     "Shove killers and other players in front of you with any weapon equipped.",
                     "Small damage and a knockback. It also breaks vents, glass and props.",
                 ]},
+                {"name": "New mechanic: Headshots", "text": "Certain weapons can now headshot killers and ghosts for greater damage and effects. Aim for the head.", "items": [
+                    "A headshot plays a headshot sound that only the shooter hears.",
+                    "Deagle: a headshot does 1.3x damage.",
+                    "AWP: a headshot does 1.5x damage.",
+                    "Hunting Bow: a headshot does 1.5x damage and knocks the killer back 1.3x as far.",
+                    "Every killer has a head zone that follows the head through every animation, so shots aimed at the head count as headshots.",
+                    "The Minigun and the Boxing Gloves can't headshot.",
+                ]},
                 {"name": "New hider class: Juggernaut", "items": [
                     "Spawns with the Minigun and RPG.",
                     "Iron Will (passive): survives the first hit that would down him.",
@@ -430,7 +438,6 @@ PATCHES = [
                 {"name": "Combat", "items": [
                     "Hit effects: impact burst, flinch, hit slow, white ring and slash arc.",
                     "Better hit registration with lag compensation, capsule reach and a miss buffer.",
-                    "Head hits do 1.3x damage with a head ding sound.",
                     "Pill health regen is turned off.",
                     "Respawn no-collide lasts 2s.",
                 ]},
