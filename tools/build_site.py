@@ -786,7 +786,7 @@ HOWTO = {
     "round_steps": [
         ("Grace period", "Every round starts with 30 seconds where the killer is blind and slowed. Hiders run and find a spot."),
         ("The hunt begins", "The killer is released and goes after the hiders with their abilities. Hiders use their class gear, dash, wall pogo (SPACE in mid-air near a wall) and shove to stay alive."),
-        ("Getting downed", "A killer's hit downs a hider. You bleed out for 25 seconds and it costs a heart. A teammate can pick you up, or a Doctor's Medkit can revive you."),
+        ("Getting downed", "A killer's hit downs a hider. You bleed out for 25 seconds and it costs a heart. A teammate can pick you up while you're downed."),
         ("Fighting back", "Hiders wear down the killer's pill health with their weapons. At zero the killer is downed and stunned, and time comes off the round timer."),
         ("Generators", "On maps with generators, the timer pauses 2 minutes after the grace period. Hold E to repair generators, and turn on 2 to start the timer again."),
         ("Winning", "Hiders win by surviving until the timer runs out. The killer wins by taking every hider down."),
