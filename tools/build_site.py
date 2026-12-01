@@ -746,13 +746,46 @@ def patch_page():
 """ + foot()
 
 
-# The How to play page: a short list of steps, in the order a round goes. `code` works in text.
+# The How to play page. Part 1: the main menu, how you choose everything. Part 2: how a round goes.
+# `code` works in text.
 HOWTO = {
-    "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive. Here is how a round goes, step by step.",
-    "steps": [
-        ("Pick your role", "Hiders pick a class with `!classes`. The killer picks theirs with `!killers`, or `!killer <name>`."),
+    "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive. Everything you choose, you choose in the main menu.",
+    "menu_title": "Start here: the main menu",
+    "menu_intro": "The main menu is where you pick your class or killer, set your keys and change your settings.",
+    "menu_steps": [
+        ("Open it", "Type `!mainmenu` in chat (or `/mainmenu`). You can also set a key for it under Controls. The same key closes it again."),
+        ("Pick Loadouts", "Press LOADOUTS, then choose Hiders, Killers or Ghosts."),
+        ("Choose your class or killer", "Hiders: press CHOOSE CLASS and pick a hider class. Killers: press CHOOSE KILLER and pick the killer you want to play when it's your turn. Every page shows what each one can do, and every one has a BACK button (Esc works too)."),
+        ("Set your keys", "Press CONTROLS and pick a key for each action, so everything is where you want it."),
+    ],
+    "shortcuts": "Chat shortcuts: `!classes` opens the hider menu, `!killers` opens the killer menu, `!killer <name>` picks a killer directly, and `!ghost` opens the ghost menu.",
+    "sections_title": "What's in the main menu",
+    "sections": [
+        ("Loadouts", [
+            "Hiders: pick your hider class and see what each one brings.",
+            "Killers: pick the killer you want to play.",
+            "Ghosts: pick your ghost's variant, colour and haunt. Versus modes only.",
+        ]),
+        ("Customization", [
+            "Player model: pick the model you play as.",
+            "Crosshair: shape, size, colour and outline.",
+            "Hitmarker: hit sound, shape, size and colour.",
+            "Timer: colours, font and effects. Everyone sees it when you're the killer.",
+        ]),
+        ("Controls", [
+            "General: player model selector, ping menu (hold to open the wheel), and the key for the main menu.",
+            "Hider: Dash (Z), Shove (V), Self-Revive (Left Ctrl) and Give Up (hold, while downed).",
+            "Killer: Killer Climb (Left Alt, hold) and Tunnel Vision (switch between first and third person).",
+        ]),
+        ("Settings", [
+            "Switches for the speedometer, name tags, bhop counter, dash arm animation, precise weapon switching and menu sounds.",
+            "Each one is saved on your computer.",
+        ]),
+    ],
+    "round_title": "How a round goes",
+    "round_steps": [
         ("Grace period", "Every round starts with 30 seconds where the killer is blind and slowed. Hiders run and find a spot."),
-        ("The hunt begins", "The killer is released and goes after the hiders with their abilities. Hiders use their class gear, dash, wall pogo (SPACE in mid-air near a wall) and shove (V) to stay alive."),
+        ("The hunt begins", "The killer is released and goes after the hiders with their abilities. Hiders use their class gear, dash, wall pogo (SPACE in mid-air near a wall) and shove to stay alive."),
         ("Getting downed", "A killer's hit downs a hider. You bleed out for 25 seconds and it costs a heart. A teammate can pick you up, or a Doctor's Medkit can revive you."),
         ("Fighting back", "Hiders wear down the killer's pill health with their weapons. At zero the killer is downed and stunned, and time comes off the round timer."),
         ("Generators", "On maps with generators, the timer pauses 2 minutes after the grace period. Hold E to repair generators, and turn on 2 to start the timer again."),
@@ -763,9 +796,13 @@ HOWTO = {
 
 
 def howto_page():
-    steps = "".join(f"<li><div><b>{esc(t)}</b><span>{fmt(x)}</span></div></li>" for t, x in HOWTO["steps"])
+    def steps(lst):
+        return "<ol class=\"steps\">" + "".join(f"<li><div><b>{esc(t)}</b><span>{fmt(x)}</span></div></li>" for t, x in lst) + "</ol>"
+    cards = "".join(
+        f'<div class="psub"><h4>{esc(n)}</h4><ul>' + "".join(f"<li>{fmt(i)}</li>" for i in items) + "</ul></div>"
+        for n, items in HOWTO["sections"])
     nh, nt = HOWTO["note"]
-    return head("How to play - " + SITE_NAME, "How a round of Fight or Flight : Hide N Seek goes, step by step.", CSS, "") + f"""
+    return head("How to play - " + SITE_NAME, "How to use the main menu and how a round of Fight or Flight : Hide N Seek goes.", CSS, "") + f"""
   <main>
     <div class="pagehead">
       <a class="backlink" href="index.html">&larr; Back</a>
@@ -774,7 +811,20 @@ def howto_page():
     </div>
 
     <section>
-      <ol class="steps">{steps}</ol>
+      <h2>{esc(HOWTO["menu_title"])}</h2>
+      <p>{esc(HOWTO["menu_intro"])}</p>
+      {steps(HOWTO["menu_steps"])}
+      <p class="note">{fmt(HOWTO["shortcuts"])}</p>
+    </section>
+
+    <section>
+      <h2>{esc(HOWTO["sections_title"])}</h2>
+      <div class="subs" style="margin-top:0">{cards}</div>
+    </section>
+
+    <section>
+      <h2>{esc(HOWTO["round_title"])}</h2>
+      {steps(HOWTO["round_steps"])}
       <div style="margin-top:16px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px"><b style="display:block;margin-bottom:2px;font:700 1.3rem/1.15 var(--display);letter-spacing:.05em;text-transform:uppercase">{esc(nh)}</b><span style="color:var(--muted)">{esc(nt)}</span></div>
     </section>
   </main>
