@@ -250,7 +250,6 @@ def head(title, desc, css, root, canonical_path=""):
   <header class="top">
     <a class="mark" href="{root}index.html">Fight or Flight <span>:</span> Hide N Seek</a>
     <nav>
-      <a class="link" href="{root}killers.html">Meet the Killers</a>
       <a class="link" href="{root}patch-notes.html">Patch notes</a>
       <a class="link" href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
     </nav>
