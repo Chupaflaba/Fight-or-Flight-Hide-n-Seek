@@ -285,12 +285,12 @@ PATCHES = [
                     "Agatha",
                     "Hellborn",
                 ]},
-                {"name": "New mechanic: Generators", "items": [
-                    "On maps with 2 or more generators, the round timer pauses 2 minutes after the grace period ends.",
+                {"name": "New mechanic: Generator Maps", "items": [
+                    "On maps with generators, the round timer pauses 2 minutes after the grace period ends.",
                     "Hold E to repair a generator. It takes 30 seconds, and up to 3 players can work on one at once, each adding the same speed.",
                     "Turn on 2 generators to resume the timer. Repaired generators stay repaired.",
                     "Generators glow and a banner shows while the timer is paused.",
-                    "Killers can punch a generator to take away half of its progress.",
+                    "Killers can punch a generator to take away 10% of its progress and stop it from being worked on for 8 seconds.",
                 ]},
                 {"name": "New mechanic: Wall Pogo", "items": [
                     "Press SPACE in mid-air near a wall to launch off it in the direction you are looking. Looking up goes high, looking down shoots you down.",
