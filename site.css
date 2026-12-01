@@ -135,4 +135,18 @@ footer p { margin: 0; max-width: 70ch; }
   .pager a { width: 100%; }
   .pager .next { text-align: left; }
 }
+/* patch notes */
+.top nav { display: flex; align-items: center; gap: 22px; }
+.release { padding: 28px 28px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.release + .release { margin-top: 16px; }
+.release h2 { margin: 0; font: 800 clamp(1.7rem, 5vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.release .ver { color: var(--accent); }
+.release .kind { margin: 6px 0 0; font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.release h3 { margin: 28px 0 4px; font: 700 1.3rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--ability); }
+.release p { margin: 0; max-width: 62ch; color: #cfc8c8; }
+.release .lead { margin-top: 18px; font-size: 1.05rem; }
+.release .warn { margin-top: 28px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
+.release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.release .thanks { margin-top: 24px; color: var(--text); font-weight: 600; }
+@media (max-width: 520px) { .release { padding: 20px 18px 24px; } .top nav { gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

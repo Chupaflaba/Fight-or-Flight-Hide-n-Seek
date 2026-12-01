@@ -197,6 +197,20 @@ footer p { margin: 0; max-width: 70ch; }
   .pager a { width: 100%; }
   .pager .next { text-align: left; }
 }
+/* patch notes */
+.top nav { display: flex; align-items: center; gap: 22px; }
+.release { padding: 28px 28px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.release + .release { margin-top: 16px; }
+.release h2 { margin: 0; font: 800 clamp(1.7rem, 5vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.release .ver { color: var(--accent); }
+.release .kind { margin: 6px 0 0; font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.release h3 { margin: 28px 0 4px; font: 700 1.3rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--ability); }
+.release p { margin: 0; max-width: 62ch; color: #cfc8c8; }
+.release .lead { margin-top: 18px; font-size: 1.05rem; }
+.release .warn { margin-top: 28px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
+.release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.release .thanks { margin-top: 24px; color: var(--text); font-weight: 600; }
+@media (max-width: 520px) { .release { padding: 20px 18px 24px; } .top nav { gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 """
 
@@ -222,7 +236,10 @@ def head(title, desc, css, root, canonical_path=""):
 <div class="wrap">
   <header class="top">
     <a class="mark" href="{root}index.html">Fight or Flight <span>:</span> Hide N Seek</a>
-    <a class="link" href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
+    <nav>
+      <a class="link" href="{root}patch-notes.html">Patch notes</a>
+      <a class="link" href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
+    </nav>
   </header>
 """
 
@@ -240,6 +257,54 @@ def foot():
 
 def role_tag(role):
     return f'<span class="tag {esc(role.lower())}">{esc(role)}</span>' if role else ""
+
+
+# Newest first.
+PATCHES = [
+    {
+        "version": "v0.1.0 Beta",
+        "kind": "Initial release",
+        "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive.",
+        "sections": [
+            ("Hider classes", "Pick a class before the round each with its own loadout and playstyle. Pick yours with the hider menu."),
+            ("20+ killers", "Every killer plays differently, with their own abilities and kill animations. Pick yours with the killer menu."),
+            ("Versus mode", "Teams take turns playing killer and hiding across a series, with points to decide the winner. Playable ghost to support killers in versus mode."),
+            ("Movement", "Dashes and class movement abilities give hiders real ways to escape and outplay the killer."),
+            ("Balance", "Killers and hiders are tuned against each other, and numbers will keep getting adjusted through the beta."),
+        ],
+        "notice": ("Beta notice", "This is an early build, so expect bugs and rough edges. If something breaks, tell me in #bug-reports with what you were doing."),
+        "thanks": "Thanks for playing!",
+    },
+]
+
+
+def patch_page():
+    rel = []
+    for p in PATCHES:
+        v, _, rest = p["version"].partition(" ")
+        secs = "".join(f"<h3>{esc(h)}</h3><p>{esc(t)}</p>" for h, t in p["sections"])
+        nh, nt = p["notice"]
+        rel.append(f"""
+      <article class="release">
+        <h2><span class="ver">{esc(v)}</span> {esc(rest)}</h2>
+        <p class="kind">{esc(p["kind"])}</p>
+        <p class="lead">{esc(p["lead"])}</p>
+        {secs}
+        <div class="warn"><b>{esc(nh)}</b><p>{esc(nt)}</p></div>
+        <p class="thanks">{esc(p["thanks"])}</p>
+      </article>""")
+    return head("Patch notes - " + SITE_NAME, "What changed in each update of Fight or Flight : Hide N Seek.", CSS, "") + f"""
+  <main>
+    <div class="pagehead">
+      <a class="backlink" href="index.html">&larr; Back</a>
+      <h1>Patch notes</h1>
+      <p>What changed in each update.</p>
+    </div>
+
+    <section>{"".join(rel)}
+    </section>
+  </main>
+""" + foot()
 
 
 def build(menu_path, out):
@@ -329,6 +394,7 @@ def build(menu_path, out):
   </main>
 """ + foot()
     open(os.path.join(out, "why.html"), "w", encoding="utf-8").write(why)
+    open(os.path.join(out, "patch-notes.html"), "w", encoding="utf-8").write(patch_page())
 
     # ---------------- killer pages
     for i, n in enumerate(names):
