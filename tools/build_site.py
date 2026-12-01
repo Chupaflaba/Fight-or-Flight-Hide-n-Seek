@@ -746,85 +746,26 @@ def patch_page():
 """ + foot()
 
 
-# The How to play page. Groups of cards, like the patch notes. `code` and **bold** work in text.
+# The How to play page: a short list of steps, in the order a round goes. `code` works in text.
 HOWTO = {
-    "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive. Here is how a round works.",
-    "groups": [
-        {"title": "The basics", "subs": [
-            {"name": "The goal", "items": [
-                "One player is the killer. Everyone else is a hider.",
-                "Hiders try to survive until the round timer runs out. The killer tries to take them all down first.",
-            ]},
-            {"name": "Round start", "items": [
-                "Every round starts with a 30-second grace period. The killer is blind and slowed, so use it to get away and find a spot.",
-                "When the killer is released, the hunt is on.",
-            ]},
-            {"name": "Picking your side", "items": [
-                "Open the hider menu with `!classes` to pick a hider class before the round.",
-                "Open the killer menu with `!killers`, or pick a killer directly with `!killer <name>`.",
-            ]},
-        ]},
-        {"title": "Playing as a hider", "subs": [
-            {"name": "Your class", "items": [
-                "Every class has its own gear and playstyle: damage and stuns, healing, mobility or support.",
-                "Use your tools to slow the killer down, cover your friends or get out of trouble.",
-            ]},
-            {"name": "Moving", "items": [
-                "Dash to get out of reach, and use your class's movement abilities.",
-                "Press SPACE in mid-air near a wall to wall pogo off it.",
-                "Press V to shove a killer or another player in front of you.",
-            ]},
-            {"name": "Getting caught", "items": [
-                "A killer's hit downs you. You bleed out for 25 seconds, and every down costs a heart.",
-                "A teammate can pick you up. A Doctor's Medkit can revive you or let you revive yourself.",
-                "After a pick-up you can't take damage for a few seconds (willpower), so run.",
-            ]},
-            {"name": "Staying aware", "items": [
-                "Turn your flashlight on while looking down and it can flicker to warn you a killer is near. One flicker means a killer is looking right at you, two means one is within 700 units, three means both.",
-                "Don't camp. Staying in one spot for too long sets off anti-camping and gives you away.",
-            ]},
-            {"name": "Generators", "items": [
-                "On maps with generators, the round timer pauses 2 minutes after the grace period ends.",
-                "Hold E on a generator to repair it. Turn on 2 generators to start the timer again.",
-            ]},
-        ]},
-        {"title": "Playing as a killer", "subs": [
-            {"name": "Your killer", "items": [
-                "Every killer plays differently, with their own abilities and kill animations. Check the killer menu to see what yours can do.",
-                "Killers are Executioners, Pursuers or Anomalies, which changes how they take hiders down.",
-            ]},
-            {"name": "Hunting", "items": [
-                "Your primary attack hits hiders in front of you. Land hits to down them.",
-                "Use your abilities to find hiders and cut off their routes.",
-            ]},
-            {"name": "Pill health", "items": [
-                "Killers have their own health bar, called pill health, shown at the bottom of the screen.",
-                "Hiders can wear it down with weapons, and a killer who runs out is downed and stunned. The round timer also loses time.",
-            ]},
-        ]},
-        {"title": "Versus mode & ghosts", "subs": [
-            {"name": "Versus mode", "items": [
-                "Teams take turns playing killer and hiding across a series.",
-                "Points decide the winner.",
-            ]},
-            {"name": "Ghosts", "items": [
-                "In versus mode, a playable ghost supports the killer.",
-                "Ghosts deploy onto the map using Spirit. It drains while they are out, and they can retreat to recover.",
-            ]},
-        ]},
+    "lead": "Hide and Seek, but the seeker is a killer with their own abilities, and hiders have to survive. Here is how a round goes, step by step.",
+    "steps": [
+        ("Pick your role", "Hiders pick a class with `!classes`. The killer picks theirs with `!killers`, or `!killer <name>`."),
+        ("Grace period", "Every round starts with 30 seconds where the killer is blind and slowed. Hiders run and find a spot."),
+        ("The hunt begins", "The killer is released and goes after the hiders with their abilities. Hiders use their class gear, dash, wall pogo (SPACE in mid-air near a wall) and shove (V) to stay alive."),
+        ("Getting downed", "A killer's hit downs a hider. You bleed out for 25 seconds and it costs a heart. A teammate can pick you up, or a Doctor's Medkit can revive you."),
+        ("Fighting back", "Hiders wear down the killer's pill health with their weapons. At zero the killer is downed and stunned, and time comes off the round timer."),
+        ("Generators", "On maps with generators, the timer pauses 2 minutes after the grace period. Hold E to repair generators, and turn on 2 to start the timer again."),
+        ("Winning", "Hiders win by surviving until the timer runs out. The killer wins by taking every hider down."),
     ],
+    "note": ("Versus mode", "Teams take turns playing killer and hiding across a series, and points decide the winner. A playable ghost supports the killer."),
 }
 
 
 def howto_page():
-    groups = []
-    for g in HOWTO["groups"]:
-        subs = []
-        for sub in g["subs"]:
-            items = "<ul>" + "".join(f"<li>{fmt(i)}</li>" for i in sub["items"]) + "</ul>"
-            subs.append(f'<div class="psub"><h4>{fmt(sub["name"])}</h4>{items}</div>')
-        groups.append(f'<section class="grp"><h3>{esc(g["title"])}</h3><div class="subs">{"".join(subs)}</div></section>')
-    return head("How to play - " + SITE_NAME, "How a round of Fight or Flight : Hide N Seek works, for hiders and killers.", CSS, "") + f"""
+    steps = "".join(f"<li><div><b>{esc(t)}</b><span>{fmt(x)}</span></div></li>" for t, x in HOWTO["steps"])
+    nh, nt = HOWTO["note"]
+    return head("How to play - " + SITE_NAME, "How a round of Fight or Flight : Hide N Seek goes, step by step.", CSS, "") + f"""
   <main>
     <div class="pagehead">
       <a class="backlink" href="index.html">&larr; Back</a>
@@ -832,9 +773,9 @@ def howto_page():
       <p>{esc(HOWTO["lead"])}</p>
     </div>
 
-    <section class="releases">
-      <article class="release">{"".join(groups)}
-      </article>
+    <section>
+      <ol class="steps">{steps}</ol>
+      <div style="margin-top:16px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px"><b style="display:block;margin-bottom:2px;font:700 1.3rem/1.15 var(--display);letter-spacing:.05em;text-transform:uppercase">{esc(nh)}</b><span style="color:var(--muted)">{esc(nt)}</span></div>
     </section>
   </main>
 """ + foot()
