@@ -212,17 +212,17 @@ footer p { margin: 0; max-width: 70ch; }
 .grp h3 { margin: 0; font: 800 1.7rem/1.05 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ability); }
 .gintro { margin: 8px 0 0; max-width: 62ch; color: #cfc8c8; }
 .subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; margin-top: 16px; }
-.sub { padding: 16px 18px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
-.sub h4 { margin: 0 0 6px; font: 700 1.25rem/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
-.sub p { margin: 0 0 8px; color: var(--muted); }
-.sub ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.sub li { position: relative; padding-left: 16px; color: #cfc8c8; }
-.sub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
+.psub { padding: 16px 18px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.psub h4 { margin: 0 0 6px; font: 700 1.25rem/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.psub p { margin: 0 0 8px; color: var(--muted); }
+.psub ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.psub li { position: relative; padding-left: 16px; color: #cfc8c8; }
+.psub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
 .release .warn { margin-top: 32px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
 .release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
 .release .warn p { margin: 0; max-width: 62ch; color: #cfc8c8; }
 .release .thanks { margin: 24px 0 0; font-weight: 600; }
-@media (max-width: 520px) { .release { padding: 22px 16px 26px; } .top nav { gap: 14px; } .sub { padding: 14px 14px 12px; } }
+@media (max-width: 520px) { .release { padding: 22px 16px 26px; } .top nav { gap: 14px; } .psub { padding: 14px 14px 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 """
 
@@ -668,7 +668,7 @@ def patch_page():
                 name = f'<h4>{fmt(s["name"])}</h4>' if s.get("name") else ""
                 text = f'<p>{fmt(s["text"])}</p>' if s.get("text") else ""
                 items = "<ul>" + "".join(f"<li>{fmt(i)}</li>" for i in s.get("items", [])) + "</ul>" if s.get("items") else ""
-                subs.append(f'<div class="sub">{name}{text}{items}</div>')
+                subs.append(f'<div class="psub">{name}{text}{items}</div>')
             intro = f'<p class="gintro">{fmt(g["intro"])}</p>' if g.get("intro") else ""
             grid = f'<div class="subs">{"".join(subs)}</div>' if subs else ""
             groups.append(f'<section class="grp"><h3>{esc(g["title"])}</h3>{intro}{grid}</section>')
