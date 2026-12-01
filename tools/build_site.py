@@ -282,8 +282,8 @@ PATCHES = [
             {"title": "New content", "subs": [
                 {"name": "New killers", "items": [
                     "Stalker",
-                    "Agatha (Pillar Chase)",
-                    "Hellborn (Hellspawn)",
+                    "Agatha",
+                    "Hellborn",
                 ]},
                 {"name": "New mechanic: Generators", "items": [
                     "On maps with 2 or more generators, the round timer pauses 2 minutes after the grace period ends.",
