@@ -250,6 +250,7 @@ def head(title, desc, css, root, canonical_path=""):
   <header class="top">
     <a class="mark" href="{root}index.html">Fight or Flight <span>:</span> Hide N Seek</a>
     <nav>
+      <a class="link" href="{root}killers.html">Meet the Killers</a>
       <a class="link" href="{root}patch-notes.html">Patch notes</a>
       <a class="link" href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
     </nav>
@@ -755,11 +756,9 @@ def build(menu_path, out):
     </div>
 
     <section id="killers">
-      <h2>The killers</h2>
-      <p>{len(names)} killers to choose from, each one playing differently. Pick one to see their abilities.</p>
-      <ul class="roster">
-{cards}
-      </ul>
+      <h2>Meet the killers!</h2>
+      <p>{len(names)} killers to choose from, each one playing differently. See every killer's stats and abilities.</p>
+      <div class="cta" style="margin-top:0"><a class="btn primary" href="killers.html">Meet the killers</a></div>
     </section>
 
     <section id="install">
@@ -783,6 +782,25 @@ def build(menu_path, out):
   </main>
 """ + foot()
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(index)
+
+    # ---------------- killers page
+    killers_page = head("Meet the Killers! - " + SITE_NAME,
+                        f"All {len(names)} killers in Fight or Flight : Hide N Seek, with their stats and abilities.", CSS, "") + f"""
+  <main>
+    <div class="pagehead">
+      <a class="backlink" href="index.html">&larr; Back</a>
+      <h1>Meet the Killers!</h1>
+      <p>{len(names)} killers to choose from, each one playing differently. Pick one to see their abilities.</p>
+    </div>
+
+    <section>
+      <ul class="roster">
+{cards}
+      </ul>
+    </section>
+  </main>
+""" + foot()
+    open(os.path.join(out, "killers.html"), "w", encoding="utf-8").write(killers_page)
 
     # ---------------- why page
     why = head("Why an installer? - " + SITE_NAME,
@@ -848,7 +866,7 @@ def build(menu_path, out):
         page_desc = (tagline + " " if tagline else "") + f"{n} in {SITE_NAME}: stats and abilities."
         body = f"""
   <main>
-    <a class="crumb" href="../index.html#killers">&larr; All killers</a>
+    <a class="crumb" href="../killers.html">&larr; All killers</a>
     <article class="k">
       <div class="stage" id="stage">
         <span class="initial" aria-hidden="true">{esc(n.replace("The ", "")[:1])}</span>
