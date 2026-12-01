@@ -785,7 +785,7 @@ HOWTO = {
     "round_title": "How a round goes",
     "round_steps": [
         ("Grace period", "Every round starts with 30 seconds where the killer is blind and slowed. Hiders run and find a spot."),
-        ("The hunt begins", "The killer is released and goes after the hiders with their abilities. Hiders use their class gear, dash, wall pogo (SPACE in mid-air near a wall) and shove to stay alive."),
+        ("The hunt begins", "The killer is released and goes after the hiders with their abilities. Hiders use their classes abilities as well as various movement techniques available to the game mode in order to survive."),
         ("Getting downed", "A killer's hit downs a hider. You bleed out for 25 seconds and it costs a heart. A teammate can pick you up while you're downed."),
         ("Fighting back", "Hiders wear down the killer's health with their weapons. At zero the killer is downed and stunned, and time comes off the round timer."),
         ("Winning", "Hiders win by surviving until the timer runs out. The killer wins by taking every hider down."),
