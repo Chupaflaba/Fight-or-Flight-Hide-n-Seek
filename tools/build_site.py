@@ -275,6 +275,181 @@ def role_tag(role):
 # an optional name, optional text and a list of items. `code` in text becomes <code>.
 PATCHES = [
     {
+        "version": "v0.3.0 Beta",
+        "kind": "Major Beta Update and Overhaul",
+        "groups": [
+            {"title": "New content", "subs": [
+                {"name": "New killers", "items": [
+                    "Stalker",
+                    "Agatha (Pillar Chase)",
+                    "Hellborn (Hellspawn)",
+                ]},
+                {"name": "New mechanic: Generators", "items": [
+                    "On maps with 2 or more generators, the round timer pauses 2 minutes after the grace period ends.",
+                    "Hold E to repair a generator. It takes 30 seconds, and up to 3 players can work on one at once, each adding the same speed.",
+                    "Turn on 2 generators to resume the timer. Repaired generators stay repaired.",
+                    "Generators glow and a banner shows while the timer is paused.",
+                    "Killers can punch a generator to take away half of its progress.",
+                ]},
+                {"name": "New mechanic: Wall Pogo", "items": [
+                    "Press SPACE in mid-air near a wall to launch off it in the direction you are looking. Looking up goes high, looking down shoots you down.",
+                    "Ready again when you land, or after 4 seconds.",
+                    "Hiders and ghosts only. Leaves a small dust cloud.",
+                ]},
+                {"name": "New mechanic: Hider Shove (V)", "items": [
+                    "Shove killers and other players in front of you with any weapon equipped.",
+                    "Small damage and a knockback. It also breaks vents, glass and props.",
+                ]},
+                {"name": "New hider class: Juggernaut", "items": [
+                    "Spawns with the Minigun and RPG, at full health.",
+                    "Iron Will (passive): survives the first hit that would down him.",
+                ]},
+                {"name": "Killer menu role tags", "items": [
+                    "Killers are now tagged Anomaly, Executioner or Pursuer.",
+                ]},
+            ]},
+            {"title": "Killer changes & balance", "subs": [
+                {"name": "Executioners & Pursuers", "items": [
+                    "Executioner lunge reworked: it hits for 3.5x a normal hit and always downs. A missed lunge costs double cooldown.",
+                    "Lunge speed is 1.2x for Executioners and 1.4x for Pursuers.",
+                ]},
+                {"name": "Herobrine", "items": [
+                    "TNT (G) now slows hiders within 350 units to 50% speed.",
+                    "Spectral Sight (RMB) cooldown is 35s.",
+                ]},
+                {"name": "Huntsman Spider", "items": [
+                    "Camouflage reworked: no more ceiling latch, silent while cloaked, no lunge, and no full speed after a bite.",
+                    "Hiders can see him while cloaked from 450 units away.",
+                    "Cloaked hits and backstabs now have their own sounds.",
+                    "Web Trap cooldown 10s to 40s.",
+                    "Hiders can now break webs by holding E for 3.5s.",
+                    "Breaking free of a web takes 20 presses of E.",
+                ]},
+                {"name": "Redrawn Bendy", "items": [
+                    "Can now be stunned by gunfire.",
+                    "His trap can be broken by holding E for 3s, and no longer disappears on its own.",
+                ]},
+                {"name": "Phantom Foxy", "items": [
+                    "Blur Dash (T) no longer gets stuck going uphill.",
+                    "Pounce (R) now has a 1s wind-up: he turns red, a charge sound plays and he slows down.",
+                    "The pounce catch window is 1s longer.",
+                ]},
+                {"name": "Phantom Bonnie", "items": [
+                    "Flight is much easier to control. He reaches full speed instantly and stops quickly when you let go.",
+                ]},
+                {"name": "Plushtrap", "items": [
+                    "Plush Pounce is more forgiving, with a bigger touch range.",
+                    "Hide then Seek: stealth after a landed pounce is 1s (was 5s).",
+                    "His pounce no longer hits spectators or phasing hiders.",
+                ]},
+                {"name": "Warden", "items": [
+                    "Sonic Boom (SPACE): twice the range, stopped by walls, and can't be used underground.",
+                ]},
+                {"name": "W.Y.S.T", "items": [
+                    "Gobble Bomb (R) can now be aimed up and down.",
+                    "Ball Slam (G) travels less and has a smaller shockwave (240 radius, was 280).",
+                    "Frenzy speed no longer gets stuck after a Ball Slam.",
+                    "Run speed 490.",
+                ]},
+                {"name": "Doodlebob", "items": [
+                    "Bowling Ball changes, and hiders can now erase the bomb.",
+                    "Run speed 495.",
+                ]},
+                {"name": "Kolossos", "items": [
+                    "F grab does 10 damage per hit.",
+                ]},
+                {"name": "All killers", "items": [
+                    "Downed (bleeding out) players can no longer be targeted by any killer.",
+                    "Downed killers can't use abilities or attack.",
+                    "Killers can press buttons.",
+                    "Killers can no longer climb.",
+                    "Killers can no longer be disintegrated by the radioactive ball on the map.",
+                ]},
+            ]},
+            {"title": "Hider class changes", "subs": [
+                {"name": "Terrorist", "items": [
+                    "Grapple Hook no longer wastes its cooldown if it fails to latch onto something.",
+                    "Grapple Hook damage is now 1.",
+                ]},
+                {"name": "Doctor", "items": [
+                    "Medkit can now heal hiders inside Rogue's camo bubble.",
+                    "Mysterious Syringe fixes.",
+                    "Tranquilizer: sleep time 4.5s, better hit detection, and it now works on NPCs and NextBots.",
+                ]},
+                {"name": "Boxer", "items": [
+                    "New block shield visual and activation sound, and a new block pose.",
+                    "Punch does 32 damage and uppercut 55, with no head hits.",
+                    "The guard can't go up while punching, and you can't dash while blocking.",
+                    "Footwork lasts 1s.",
+                    "Block bar regen delay 2s.",
+                ]},
+                {"name": "Electro-Ray", "items": [
+                    "Fires instantly, with no wait after letting go of fire.",
+                    "Vortex is harder to interrupt and can set the hider down to the side.",
+                    "Vortex and Coil energy costs reworked, and Vortex now has a cooldown.",
+                    "Coil place time 0.5s.",
+                    "Beam hit tick 0.1s.",
+                ]},
+                {"name": "Scout", "items": [
+                    "Binoculars toggle with one click instead of hold.",
+                    "Zoom no longer glitches or shows the viewmodel in your face.",
+                ]},
+                {"name": "Recon", "items": [
+                    "Hotbar order is AWP, Portable Radar, Rappelling Gear.",
+                    "The radar minigame takes 8 skill checks (was 10).",
+                ]},
+            ]},
+            {"title": "Down & revive system", "subs": [
+                {"name": "Willpower", "items": [
+                    "A hider picked up by another hider can't take damage for 5s (8s after a Medkit revive).",
+                    "Willpower stops every kill jumpscare and Executioner kill sequence.",
+                    "Medkit revives also give willpower.",
+                    "Self-revive fatigue after reviving yourself.",
+                ]},
+                {"name": "Downs", "items": [
+                    "Every down lasts 25s and costs a heart.",
+                    "Nobody can be killed outright by someone else's hit anymore. A hit that would kill puts the player into a down instead.",
+                    "Suicide while downed is no longer on SPACE. Bind a key with `bind <key> +bleedout_suicide`.",
+                    "Ghosts can see hiders with rim light, and can no longer hit hittables.",
+                ]},
+            ]},
+            {"title": "General gameplay", "subs": [
+                {"name": "Combat", "items": [
+                    "Hit effects: impact burst, flinch, hit slow, white ring and slash arc.",
+                    "Better hit registration with lag compensation, capsule reach and a miss buffer.",
+                    "Head hits do 1.3x damage with a head ding sound.",
+                    "Pill health regen is turned off.",
+                    "Respawn no-collide lasts 2s.",
+                ]},
+                {"name": "Seeker", "items": [
+                    "Rim light on the seeker.",
+                    "Seeker hears jump thuds.",
+                    "Sprint dust.",
+                ]},
+                {"name": "Anxiety (anti-camping)", "items": [
+                    "Starts only after the grace period, with 45s before the warning and a radius of 1000.",
+                    "Jumping no longer stalls the clock.",
+                    "Louder heartbeat for killers.",
+                ]},
+                {"name": "Movement & other", "items": [
+                    "Dash delay 2.5s, and a Superdash nerf.",
+                    "Hearts and health bar rework.",
+                    "Auto Unstuck is faster.",
+                    "Versus spectate limits.",
+                ]},
+            ]},
+            {"title": "UI & menu improvements", "subs": [
+                {"items": [
+                    "The main menu Controls page is split into General, Hider and Killer groups.",
+                    "Main menu settings for sounds, name tags, speedometer and bhop counter.",
+                    "New Colors tab for player models.",
+                    "Killer timer style customization.",
+                    "Killer menu previews and info for the new killers.",
+                ]},
+            ]},
+        ],
+    },
+    {
         "version": "v0.2.0 Beta",
         "kind": "Major Beta Update",
         "groups": [
