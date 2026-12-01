@@ -773,10 +773,8 @@ def build(menu_path, out, class_path=None):
     if hider_names:
         hiders_section = f"""    <section id="hiders">
       <h2>Meet the hiders!</h2>
-      <p>{len(hider_names)} classes to choose from before the round, each with its own loadout and playstyle. Pick one to see their gear.</p>
-      <ul class="roster">
-{hider_cards}
-      </ul>
+      <p>{len(hider_names)} classes to choose from before the round, each with its own loadout and playstyle. See every class's gear and abilities.</p>
+      <div class="cta" style="margin-top:0"><a class="btn primary" href="hiders.html">Meet the hiders</a></div>
     </section>
 """
 
@@ -826,6 +824,26 @@ def build(menu_path, out, class_path=None):
   </main>
 """ + foot()
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(index)
+
+    # ---------------- hiders page
+    if hider_names:
+        hiders_page = head("Meet the Hiders! - " + SITE_NAME,
+                           f"All {len(hider_names)} hider classes in Fight or Flight : Hide N Seek, with their gear and abilities.", CSS, "") + f"""
+  <main>
+    <div class="pagehead">
+      <a class="backlink" href="index.html">&larr; Back</a>
+      <h1>Meet the Hiders!</h1>
+      <p>{len(hider_names)} classes to choose from before the round, each with its own loadout and playstyle. Pick one to see their gear.</p>
+    </div>
+
+    <section>
+      <ul class="roster">
+{hider_cards}
+      </ul>
+    </section>
+  </main>
+""" + foot()
+        open(os.path.join(out, "hiders.html"), "w", encoding="utf-8").write(hiders_page)
 
     # ---------------- killers page
     killers_page = head("Meet the Killers! - " + SITE_NAME,
@@ -993,7 +1011,7 @@ def build(menu_path, out, class_path=None):
             page_desc = (tagline + " " if tagline else "") + f"The {nm_title} hider class in {SITE_NAME}: stats and gear."
             body = f"""
   <main>
-    <a class="crumb" href="../index.html#hiders">&larr; All hider classes</a>
+    <a class="crumb" href="../hiders.html">&larr; All hider classes</a>
     <article class="k hk">
       <div>
         <h1>{esc(nm_title)}</h1>
