@@ -115,6 +115,8 @@ code { font-size: .9em; background: var(--panel); padding: 1px 6px; border-radiu
 .mark { font: 800 1.15rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
 .mark span { color: var(--accent); }
 .top a.link { font-size: .9rem; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.top .howlink { margin-left: 28px; margin-right: auto; }
+.top { flex-wrap: wrap; }
 .top a.link:hover { color: var(--text); border-color: var(--accent); }
 
 .hero { padding-block: 56px 64px; border-top: 1px solid var(--line); }
@@ -241,7 +243,7 @@ footer p { margin: 0; max-width: 70ch; }
 .release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
 .release .warn p { margin: 0; max-width: 62ch; color: #cfc8c8; }
 .release .thanks { margin: 24px 0 0; font-weight: 600; }
-@media (max-width: 520px) { .release { padding: 22px 16px 26px; } .top nav { gap: 14px; } .psub { padding: 14px 14px 12px; } }
+@media (max-width: 520px) { .top .howlink { margin-left: 0; } .release { padding: 22px 16px 26px; } .top nav { gap: 14px; } .psub { padding: 14px 14px 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 """
 
@@ -267,6 +269,7 @@ def head(title, desc, css, root, canonical_path=""):
 <div class="wrap">
   <header class="top">
     <a class="mark" href="{root}index.html">Fight or Flight <span>:</span> Hide N Seek</a>
+    <a class="link howlink" href="{root}how-to-play.html">How to play</a>
     <nav>
       <a class="link" href="{root}patch-notes.html">Patch notes</a>
       <a class="link" href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
@@ -890,12 +893,6 @@ def build(menu_path, out, class_path=None):
       </div>
       <p class="whylink">Wondering why there's an installer? <a href="why.html">Here's why</a>.</p>
     </div>
-
-    <section id="how">
-      <h2>How to play</h2>
-      <p>New here? Learn how a round works, for hiders and for killers.</p>
-      <div class="cta" style="margin-top:0"><a class="btn primary" href="how-to-play.html">How to play</a></div>
-    </section>
 
     <section id="killers">
       <h2>Meet the killers!</h2>
