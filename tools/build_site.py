@@ -295,7 +295,6 @@ PATCHES = [
                 {"name": "New mechanic: Wall Pogo", "items": [
                     "Press SPACE in mid-air near a wall to launch off it in the direction you are looking. Looking up goes high, looking down shoots you down.",
                     "Ready again when you land, or after 4 seconds.",
-                    "Hiders and ghosts only. Leaves a small dust cloud.",
                 ]},
                 {"name": "New mechanic: Hider Shove (V)", "items": [
                     "Shove killers and other players in front of you with any weapon equipped.",
