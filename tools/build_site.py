@@ -424,7 +424,13 @@ PATCHES = [
                     "A hider picked up by another hider can't take damage for 5s (8s after a Medkit revive).",
                     "Willpower stops every kill jumpscare and Executioner kill sequence.",
                     "Medkit revives also give willpower.",
-                    "Self-revive fatigue after reviving yourself.",
+                ]},
+                {"name": "Self-revive fatigue", "text": "Getting yourself back up isn't free.", "items": [
+                    "After a self-revive you are fatigued for 8 seconds.",
+                    "Your walk and run speed are 80 lower.",
+                    "The edges of your screen darken.",
+                    "A charcoal cover drains across your health bar until the fatigue ends.",
+                    "A Medkit self-revive gives willpower instead of fatigue.",
                 ]},
                 {"name": "Downs", "items": [
                     "Every down lasts 25s and costs a heart.",
