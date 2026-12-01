@@ -217,6 +217,7 @@ footer p { margin: 0; max-width: 70ch; }
 .psub p { margin: 0 0 8px; color: var(--muted); }
 .psub ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .psub li { position: relative; padding-left: 16px; color: #cfc8c8; }
+.psub strong { color: var(--text); }
 .psub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
 .release .warn { margin-top: 32px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
 .release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
@@ -301,7 +302,7 @@ PATCHES = [
                     "Small damage and a knockback. It also breaks vents, glass and props.",
                 ]},
                 {"name": "New hider class: Juggernaut", "items": [
-                    "Spawns with the Minigun and RPG, at full health.",
+                    "Spawns with the Minigun and RPG.",
                     "Iron Will (passive): survives the first hit that would down him.",
                 ]},
                 {"name": "Killer menu role tags", "items": [
@@ -309,8 +310,10 @@ PATCHES = [
                 ]},
             ]},
             {"title": "Killer changes & balance", "subs": [
-                {"name": "Executioners & Pursuers", "items": [
-                    "Executioner lunge reworked: it hits for 3.5x a normal hit and always downs. A missed lunge costs double cooldown.",
+                {"name": "Executioners reworked", "text": "**Executioners are no longer slow one-shotters.** They have been reworked from the ground up.", "items": [
+                    "**Executioners no longer down hiders in one hit.** Their primary is now a plain 35-damage hit, and only the hit that would down the hider plays the kill sequence.",
+                    "**Executioners are no longer slow.** They run 80 faster than before.",
+                    "Their lunge is now the big hit: 3.5x a normal hit, and it always downs. A missed lunge costs double cooldown.",
                     "Lunge speed is 1.2x for Executioners and 1.4x for Pursuers.",
                 ]},
                 {"name": "Herobrine", "items": [
@@ -649,7 +652,8 @@ PATCHES = [
 
 
 def fmt(t):
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(t))
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(t))
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
 
 
 def vid(p):

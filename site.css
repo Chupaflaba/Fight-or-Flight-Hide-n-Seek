@@ -155,6 +155,7 @@ footer p { margin: 0; max-width: 70ch; }
 .psub p { margin: 0 0 8px; color: var(--muted); }
 .psub ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .psub li { position: relative; padding-left: 16px; color: #cfc8c8; }
+.psub strong { color: var(--text); }
 .psub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
 .release .warn { margin-top: 32px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--bg); }
 .release .warn b { display: block; margin-bottom: 2px; font: 700 1.1rem/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
