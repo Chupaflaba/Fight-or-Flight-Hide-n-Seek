@@ -312,9 +312,21 @@ PATCHES = [
             {"title": "Killer changes & balance", "subs": [
                 {"name": "Executioners reworked", "text": "**Executioners are no longer slow one-shotters.** They have been reworked from the ground up.", "items": [
                     "**Executioners no longer down hiders in one hit.** Their primary is now a plain 35-damage hit, and only the hit that would down the hider plays the kill sequence.",
-                    "**Executioners are no longer slow.** They run 80 faster than before.",
+                    "**Executioners are no longer slow.** Every Executioner runs 80 faster than before.",
                     "Their lunge is now the big hit: 3.5x a normal hit, and it always downs. A missed lunge costs double cooldown.",
                     "Lunge speed is 1.2x for Executioners and 1.4x for Pursuers.",
+                ]},
+                {"name": "Executioner run speeds", "items": [
+                    "Slenderman 420 to 500",
+                    "Locust 472 to 552",
+                    "Obelisk sprint 980 to 1060 (walk 350 to 430, run 200 to 280)",
+                    "The Omnidroid 490 to 570",
+                    "Warden 475 to 555",
+                    "Doodlebob 495 to 575",
+                    "Hello Neighbor 485 to 565",
+                    "W.Y.S.T 490 to 570",
+                    "Nosey 420 to 500",
+                    "Redrawn Bend-O-Tron 500 to 580",
                 ]},
                 {"name": "Herobrine", "items": [
                     "TNT (G) now slows hiders within 350 units to 50% speed.",
@@ -352,11 +364,9 @@ PATCHES = [
                     "Gobble Bomb (R) can now be aimed up and down.",
                     "Ball Slam (G) travels less and has a smaller shockwave (240 radius, was 280).",
                     "Frenzy speed no longer gets stuck after a Ball Slam.",
-                    "Run speed 490.",
                 ]},
                 {"name": "Doodlebob", "items": [
                     "Bowling Ball changes, and hiders can now erase the bomb.",
-                    "Run speed 495.",
                 ]},
                 {"name": "Kolossos", "items": [
                     "F grab does 10 damage per hit.",
