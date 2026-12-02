@@ -97,10 +97,19 @@ CSS = """/* Layout: one dark column. Huge condensed wordmark, killer cards, a st
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); scroll-behavior: smooth; }
+/* Textured background: fine film grain over a dark red glow at the top and a shadow at the bottom (CSS only, no image file) */
+html {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(150, 24, 24, .22), transparent 70%),
+    radial-gradient(ellipse 120% 60% at 50% 115%, rgba(0, 0, 0, .55), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, scroll;
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font: 400 16px/1.6 var(--body);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
