@@ -55,6 +55,14 @@ code { font-size: .9em; background: var(--panel); padding: 1px 6px; border-radiu
 .hero { padding-block: 56px 64px; border-top: 1px solid var(--line); }
 .hero h1 { margin: 0; font: 900 clamp(3.4rem, 15vw, 9.5rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 .hero h1 .or { color: var(--accent); }
+/* Blood splatters over the Fight / Flight words */
+.hero h1 .blood { position: relative; display: inline-block; }
+.hero h1 .blood::after {
+  content: ""; position: absolute; left: -4%; top: -6%; width: 108%; height: 128%;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20220'%20preserveAspectRatio='none'%3E%3Cg%20fill='%239b0d0d'%3E%3Cpath%20d='M40%2060c10-14%2028-10%2030%204%2014-6%2026%206%2018%2018%2010%208%202%2024-12%2020-6%2012-26%208-26-6-14-2-18-22-10-36z'/%3E%3Cpath%20d='M250%2030c8-10%2022-6%2022%206%2012-2%2018%2012%208%2020%206%2010-6%2020-16%2014-8%208-22%200-18-12-10-6-6-22%204-28z'/%3E%3Cpath%20d='M330%20120c10-8%2024%200%2020%2012%2010%202%2012%2016%202%2020-2%2010-18%2010-22%200-10-2-12-18%200-32z'/%3E%3Cpath%20d='M120%2030h10c2%2030%200%2060%202%2088%201%208-12%208-12%200%201-30-2-58%200-88z'/%3E%3Cpath%20d='M205%2070h9c1%2022%200%2048%202%2074%201%208-13%208-12%200%202-26-1-50%201-74z'/%3E%3Cpath%20d='M300%2070h8c1%2016%200%2036%201%2052%200%207-11%207-10%200%201-16-1-36%201-52z'/%3E%3Ccircle%20cx='128'%20cy='132'%20r='7'/%3E%3Ccircle%20cx='210'%20cy='152'%20r='6'/%3E%3Ccircle%20cx='304'%20cy='132'%20r='5'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='4'/%3E%3Ccircle%20cx='95'%20cy='10'%20r='3'/%3E%3Ccircle%20cx='180'%20cy='20'%20r='5'/%3E%3Ccircle%20cx='365'%20cy='60'%20r='4'/%3E%3Ccircle%20cx='385'%20cy='90'%20r='3'/%3E%3Ccircle%20cx='60'%20cy='120'%20r='3'/%3E%3Ccircle%20cx='160'%20cy='110'%20r='4'/%3E%3Ccircle%20cx='275'%20cy='96'%20r='3'/%3E%3Ccircle%20cx='230'%20cy='12'%20r='3'/%3E%3Ccircle%20cx='345'%20cy='20'%20r='3'/%3E%3C/g%3E%3Cg%20fill='%23d11a1a'%20opacity='.8'%3E%3Cpath%20d='M50%2062c6-8%2016-6%2018%202%208-2%2014%204%2010%2011-6%202-10%208-18%207-8%202-14-6-10-20z'/%3E%3Cpath%20d='M258%2036c5-5%2012-3%2013%203%207%200%209%208%203%2012-4%203-10%203-14%200-5-3-6-10-2-15z'/%3E%3Ccircle%20cx='128'%20cy='132'%20r='3'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='2'/%3E%3Ccircle%20cx='180'%20cy='20'%20r='2'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none; filter: drop-shadow(0 0 1px rgba(0,0,0,.5));
+}
+.hero h1 .blood.flip::after { transform: scaleX(-1); }
 .hero .sub { margin: 18px 0 0; font: 700 clamp(1.3rem, 4.5vw, 2.1rem)/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
 .hero p.lede { max-width: 56ch; margin: 28px 0 0; font-size: 1.1rem; color: #cfc8c8; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
