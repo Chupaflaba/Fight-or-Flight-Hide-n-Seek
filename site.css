@@ -63,9 +63,9 @@ body { overflow-x: clip; }
 /* Bigger than the text and lifted above it: the dip between the two top circles of the molecule sits over the F of Fight */
 .mark .logo { height: 36px; width: auto; flex: none; margin-block: -9px; margin-right: -4px; position: relative; z-index: -1; transform: translate(9px, -13px); }
 .top { padding-block: 24px 9px; }
-.top a.link { color: #e9d6d6; font-size: .76rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding: 6px 14px; border: 1px solid rgba(240, 90, 90, .35); border-radius: 4px; background: rgba(180, 30, 30, .07);
-  box-shadow: 0 0 8px rgba(240, 60, 60, .16); transition: box-shadow .2s, border-color .2s, background .2s, color .2s; }
-.top a.link:hover { color: #fff; border-color: rgba(255, 110, 110, .8); background: rgba(180, 30, 30, .16); box-shadow: 0 0 14px rgba(240, 60, 60, .4); }
+.top a.link { color: #e9d6d6; font-size: .76rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding: 6px 8px; border: 0; background: none; box-shadow: none;
+  text-shadow: 0 0 10px rgba(240, 90, 90, .45); transition: text-shadow .2s, color .2s; }
+.top a.link:hover { color: #fff; text-shadow: 0 0 6px rgba(255, 110, 110, .9), 0 0 16px rgba(240, 60, 60, .7); }
 
 /* the bar has more room above than below (for the logo), so lift the buttons to its middle */
 .top .howlink, .top nav { transform: translateY(-7px); }
