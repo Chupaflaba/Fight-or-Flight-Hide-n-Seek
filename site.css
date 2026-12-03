@@ -67,6 +67,9 @@ body { overflow-x: clip; }
   box-shadow: 0 0 8px rgba(240, 60, 60, .16); transition: box-shadow .2s, border-color .2s, background .2s, color .2s; }
 .top a.link:hover { color: #fff; border-color: rgba(255, 110, 110, .8); background: rgba(180, 30, 30, .16); box-shadow: 0 0 14px rgba(240, 60, 60, .4); }
 
+/* the bar has more room above than below (for the logo), so lift the buttons to its middle */
+.top .howlink, .top nav { transform: translateY(-7px); }
+
 .hero { padding-block: 72px 64px; }
 .hero h1 { margin: 0; font: 900 clamp(3.4rem, 15vw, 9.5rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 .hero h1 .or { color: var(--accent); }
