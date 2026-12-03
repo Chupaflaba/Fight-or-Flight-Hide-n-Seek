@@ -52,6 +52,18 @@ code { font-size: .9em; background: var(--panel); padding: 1px 6px; border-radiu
 .top { flex-wrap: wrap; }
 .top a.link:hover { color: var(--text); border-color: var(--accent); }
 
+/* Black full-width bar behind the header, glowing red edge under it, and the links as softly glowing buttons */
+body { overflow-x: clip; }
+.top { position: relative; isolation: isolate; padding-block: 14px; }
+.top::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #050404; }
+.top::after { content: ""; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: rgba(240, 90, 90, .55); box-shadow: 0 0 14px 1px rgba(240, 60, 60, .4); }
+.mark { text-shadow: 0 0 14px rgba(240, 90, 90, .35); }
+.top a.link { color: #f1dcdc; padding: 7px 15px; border: 1px solid rgba(240, 90, 90, .45); border-radius: 6px; background: rgba(180, 30, 30, .12);
+  box-shadow: 0 0 10px rgba(240, 60, 60, .25), inset 0 0 8px rgba(240, 60, 60, .12); text-shadow: 0 0 8px rgba(240, 90, 90, .55);
+  transition: box-shadow .2s, border-color .2s, background .2s; }
+.top a.link:hover { color: #fff; border-color: rgba(255, 110, 110, .85); background: rgba(180, 30, 30, .22);
+  box-shadow: 0 0 18px rgba(240, 60, 60, .55), inset 0 0 10px rgba(240, 60, 60, .2); }
+
 .hero { padding-block: 56px 64px; }
 .hero h1 { margin: 0; font: 900 clamp(3.4rem, 15vw, 9.5rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 .hero h1 .or { color: var(--accent); }
