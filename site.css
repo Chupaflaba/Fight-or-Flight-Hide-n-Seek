@@ -73,7 +73,7 @@ body { overflow-x: clip; }
 .hero h1 .or { color: var(--accent); }
 /* Big logo: above the title on small screens; on wide ones it sits to the left of FIGHT with the dip between its two top circles over the F */
 .herologo { display: block; height: 72px; width: auto; margin: 0 0 10px; }
-@media (min-width: 1300px) { .herologo { position: absolute; z-index: -1; height: 120px; left: -134px; top: 0; margin: 0; pointer-events: none; } }
+@media (min-width: 1300px) { .herologo { position: absolute; z-index: -1; height: 100px; left: -112px; top: -14px; margin: 0; pointer-events: none; } }
 /* Claw-scratch section dividers */
 .hero, section, footer { position: relative; border-top: 0; }
 .hero::before, section::before, footer::before {
