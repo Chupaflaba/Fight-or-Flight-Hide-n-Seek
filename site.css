@@ -67,8 +67,6 @@ body { overflow-x: clip; }
   text-shadow: 0 0 10px rgba(240, 90, 90, .45); transition: text-shadow .2s, color .2s; }
 .top a.link:hover { color: #fff; text-shadow: 0 0 6px rgba(255, 110, 110, .9), 0 0 16px rgba(240, 60, 60, .7); }
 
-/* the bar has more room above than below (for the logo), so lift the buttons to its middle */
-.top .howlink, .top nav { transform: translateY(-7px); }
 
 .hero { padding-block: 72px 64px; }
 .hero h1 { margin: 0; font: 900 clamp(3.4rem, 15vw, 9.5rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
