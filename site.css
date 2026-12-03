@@ -58,15 +58,14 @@ body { overflow-x: clip; }
 .top::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background-color: #050404; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"); }
 .top::after { content: ""; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: rgba(240, 90, 90, .55); box-shadow: 0 0 14px 1px rgba(240, 60, 60, .4); }
 .mark { text-shadow: 0 0 14px rgba(240, 90, 90, .35); }
-.mark { display: inline-flex; align-items: center; gap: 12px; }
+.mark { display: inline-flex; align-items: center; gap: 0; }
+.mark span { margin: 0 .3em; }
 /* Bigger than the text and lifted above it: the dip between the two top circles of the molecule sits over the F of Fight */
-.mark .logo { height: 36px; width: auto; flex: none; margin-block: -9px; margin-right: -16px; position: relative; z-index: -1; transform: translate(9px, -15px); }
-.top { padding-block: 26px 12px; }
-.top a.link { color: #f1dcdc; padding: 7px 15px; border: 1px solid rgba(240, 90, 90, .45); border-radius: 6px; background: rgba(180, 30, 30, .12);
-  box-shadow: 0 0 10px rgba(240, 60, 60, .25), inset 0 0 8px rgba(240, 60, 60, .12); text-shadow: 0 0 8px rgba(240, 90, 90, .55);
-  transition: box-shadow .2s, border-color .2s, background .2s; }
-.top a.link:hover { color: #fff; border-color: rgba(255, 110, 110, .85); background: rgba(180, 30, 30, .22);
-  box-shadow: 0 0 18px rgba(240, 60, 60, .55), inset 0 0 10px rgba(240, 60, 60, .2); }
+.mark .logo { height: 36px; width: auto; flex: none; margin-block: -9px; margin-right: -4px; position: relative; z-index: -1; transform: translate(9px, -13px); }
+.top { padding-block: 24px 9px; }
+.top a.link { color: #e9d6d6; font-size: .76rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding: 6px 14px; border: 1px solid rgba(240, 90, 90, .35); border-radius: 4px; background: rgba(180, 30, 30, .07);
+  box-shadow: 0 0 8px rgba(240, 60, 60, .16); transition: box-shadow .2s, border-color .2s, background .2s, color .2s; }
+.top a.link:hover { color: #fff; border-color: rgba(255, 110, 110, .8); background: rgba(180, 30, 30, .16); box-shadow: 0 0 14px rgba(240, 60, 60, .4); }
 
 .hero { padding-block: 56px 64px; }
 .hero h1 { margin: 0; font: 900 clamp(3.4rem, 15vw, 9.5rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
