@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 17 106 68">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-10" y="-10" width="150" height="120"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a6a"/><stop offset="1" stop-color="#b41e1e"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="#f2f2f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="44.0,44.0 57.9,52.0 57.9,68.0 44.0,76.0 30.1,68.0 30.1,52.0"/>
+    <line x1="30.1" y1="52.0" x2="23.1" y2="47.7"/><line x1="30.1" y1="68.0" x2="23.1" y2="72.3"/><line x1="57.9" y1="52.0" x2="70.9" y2="44.0"/><line x1="70.9" y1="44.0" x2="70.9" y2="34.0"/><line x1="70.9" y1="44.0" x2="83.9" y2="52.0"/><line x1="83.9" y1="52.0" x2="90.9" y2="47.7"/><line x1="96.9" y1="44.0" x2="109.9" y2="52.0"/>
+  </g>
+  <g fill="none" stroke="#f05a5a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"><line x1="46.3" y1="49.6" x2="51.9" y2="52.9"/><line x1="51.9" y1="67.1" x2="46.3" y2="70.4"/><line x1="33.9" y1="63.2" x2="33.9" y2="56.8"/></g>
+  <g fill="#0b0808" stroke="url(#red)" stroke-width="2.6" filter="url(#glow)"><circle cx="17.1" cy="44.0" r="5.2"/><circle cx="17.1" cy="76.0" r="5.2"/><circle cx="70.9" cy="27.0" r="5.2"/><circle cx="96.9" cy="44.0" r="5.2"/></g>
+</svg>
