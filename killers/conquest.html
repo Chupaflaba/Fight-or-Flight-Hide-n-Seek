@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conquest | Fight or Flight : Hide N Seek</title>
+<meta name="description" content="Pay attention, worm. Conquest in Fight or Flight : Hide N Seek: stats and abilities.">
+<meta property="og:title" content="Conquest | Fight or Flight : Hide N Seek">
+<meta property="og:description" content="Pay attention, worm. Conquest in Fight or Flight : Hide N Seek: stats and abilities.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#120f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600&display=swap">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="../index.html"><img class="logo" src="../logo.svg" alt="" width="56" height="36">Fight or Flight <span>:</span> Hide N Seek</a>
+    <a class="link howlink" href="../how-to-play.html">How to play</a>
+    <nav>
+      <a class="link" href="../patch-notes.html">Patch notes</a>
+      <a class="link" href="https://discord.gg/nKmsM5a2TQ" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <a class="crumb" href="../killers.html">&larr; All killers</a>
+    <article class="k">
+      <div class="stage" id="stage">
+        <span class="initial" aria-hidden="true">C</span>
+        <video id="spin" autoplay loop muted playsinline preload="auto" hidden aria-label="Conquest model">
+          <source src="../models/conquest.webm" type="video/webm">
+          <source src="../models/conquest.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h1>Conquest</h1>
+        <div class="meta"><span class="stars" title="Difficulty 5 of 5" aria-label="Difficulty 5 of 5"><b>★★★★★</b><small>Difficulty</small></span></div>
+        <p class="tagline">Pay attention, worm.</p>
+        <ul class="stats"><li><span>Health</span><b>500 / Hider</b></li><li><span>Speed</span><b>580</b></li></ul>
+        <h2 class="abil">Abilities</h2>
+        <ul class="abilities">
+          <li><div class="an">Viltrum Flight<span class="key">G</span></div><p>Conquest crouches and shoots into the air, then flies freely in any direction, building up speed the longer he keeps moving. Pressing G again slams him down onto the spot he is looking at, damaging every Hider around the impact and throwing them into the air.</p></li>
+          <li><div class="an">Fast Smash<span class="key">R</span></div><p>Conquest blitzes forward in the direction he is looking, up and down included, covering a great distance in an instant. Any Hider he catches is seized and sent flying with a Haymaker. Can also be used while flying: a Haymaker that lands ends the flight and drops him to the ground, like the slam.</p></li>
+          <li><div class="an">Thunderclap<span class="key">RMB</span></div><p>Conquest plants himself and claps his hands together, sending a wave of air along where he is looking. The wave stops at the first wall, damaging and blasting away every Hider it passes through.</p></li>
+          <li><div class="an">Counter Stance<span class="key">T</span></div><p>Conquest braces himself for a short time, moving at half speed while the stance lasts. Any Hider who hits him is answered with an instant blitz to behind them and a vicious slap that damages and launches them.</p></li>
+          <li><div class="an">Featherfall<span class="key passive">Passive</span></div><p>Holding SPACE in midair slows Conquest&#x27;s fall to a gentle float. He can steer freely at walking speed while he drifts down.</p></li>
+        </ul>
+        <div class="over"><p>A brutal powerhouse who hunts from the sky and punishes anyone who gets close. Viltrum Flight launches Conquest into the air, where he can fly freely in any direction until he slams back down onto the spot he is looking at, damaging Hiders around the impact and throwing them into the air. Fast Smash blitzes him forward in the direction he is looking, and any Hider he catches is seized and sent flying with a Haymaker. Thunderclap sends a wave of air along his line of sight that damages and blasts away every Hider it passes through, while Counter Stance turns any hit against him into an instant blitz and a vicious slap. Featherfall lets him float gently back to the ground whenever he holds SPACE in midair.</p><p>A relentless aerial Killer built around raw power, burst mobility, and punishing every mistake.</p></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="More killers"><a href="agatha.html"><small>Previous</small><b>Agatha</b></a><a class="next" href="doodlebob.html"><small>Next</small><b>Doodlebob</b></a></nav>
+  </main>
+  <script>
+    // Shows the spinning model once its video file exists; otherwise the big initial stays.
+    (function () {
+      var v = document.getElementById("spin");
+      if (!v) return;
+      function show() {
+        v.hidden = false;
+        var i = document.querySelector(".stage .initial");
+        if (i) i.style.visibility = "hidden";
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      v.addEventListener("loadeddata", show);
+      if (v.readyState >= 2) show();
+    })();
+  </script>
+
+  <footer>
+    <p>Fight or Flight : Hide N Seek is a fan-made gamemode for Garry's Mod. Killer names belong to their respective owners and are used here only to describe the content.</p>
+  </footer>
+</div>
+</body>
+</html>

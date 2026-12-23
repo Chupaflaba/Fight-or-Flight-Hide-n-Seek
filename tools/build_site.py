@@ -3,7 +3,7 @@
 
 Usage:  python build_site.py "<path>\\cl_killer_menu.lua" <output folder> ["<path>\\cl_class_menu.lua"]
 
-Everything on the killer pages (names, roles, difficulty, stats, abilities, overview) is read from
+Everything on the killer pages (names, difficulty, stats, abilities, overview) is read from
 cl_killer_menu.lua, so the site always matches the in-game menu. Spinning models are optional video files
 named models/<slug>.webm (and .mp4) inside the output folder; a killer without one shows a big initial.
 """
@@ -32,12 +32,12 @@ def load_tables(path):
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute('setmetatable(_G, {__index = function() return "x" end})')
     out = {}
-    for name in ("KILLER_DIFFICULTY", "KILLER_ROLES", "KILLER_DESCRIPTIONS", "KILLER_INFOGRAPHICS"):
+    for name in ("KILLER_DIFFICULTY", "KILLER_DESCRIPTIONS", "KILLER_INFOGRAPHICS"):
         out[name] = lua.eval("(function() return %s end)()" % grab(src, name))
     return out
 
 
-HIDER_ORDER = ["survivor", "inhuman", "terrorist", "doctor", "boxer", "recon", "rogue", "alien", "juggernaut"]
+HIDER_ORDER = ["survivor", "inhuman", "terrorist", "doctor", "boxer", "recon", "rogue", "alien", "juggernaut", "tinkerer"]
 
 
 def load_class_tables(path):
@@ -313,8 +313,10 @@ def foot():
 """
 
 
-def role_tag(role):
-    return f'<span class="tag {esc(role.lower())}">{esc(role)}</span>' if role else ""
+def diff_tag(n):
+    """The difficulty stars shown on a roster card (the Executioner / Pursuer / Anomaly tags are gone)."""
+    n = int(n or 0)
+    return f'<span class="tag diff" title="Difficulty {n} of 5">{"★" * n}</span>' if n else ""
 
 
 # Newest first. A release has groups; a group has an optional intro and subsections; a subsection has
@@ -1105,7 +1107,6 @@ def howto_page():
 def build(menu_path, out, class_path=None):
     T = load_tables(menu_path)
     desc = to_py(T["KILLER_DESCRIPTIONS"])
-    roles = to_py(T["KILLER_ROLES"])
     diff = to_py(T["KILLER_DIFFICULTY"])
     info = to_py(T["KILLER_INFOGRAPHICS"])
     names = sorted(desc.keys(), key=lambda n: slug(n))
@@ -1140,7 +1141,7 @@ def build(menu_path, out, class_path=None):
 
     # ---------------- index
     cards = "\n".join(
-        f'        <li><a href="killers/{slug(n)}.html"><span class="nm">{esc(n)}</span>{role_tag(roles.get(n))}</a></li>'
+        f'        <li><a href="killers/{slug(n)}.html"><span class="nm">{esc(n)}</span>{diff_tag(diff.get(n))}</a></li>'
         for n in names)
     index = head(SITE_NAME, LEDE, CSS, "") + f"""
   <main>
@@ -1301,7 +1302,7 @@ def build(menu_path, out, class_path=None):
       </div>
       <div>
         <h1>{esc(n)}</h1>
-        <div class="meta">{role_tag(roles.get(n))}{stars}</div>
+        <div class="meta">{stars}</div>
         {f'<p class="tagline">{esc(clean(tagline))}</p>' if tagline else ""}
         <ul class="stats">{stats}</ul>
         <h2 class="abil">Abilities</h2>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drifter | Fight or Flight : Hide N Seek</title>
+<meta name="description" content="You can run, but you can&#x27;t stop bleeding. Drifter in Fight or Flight : Hide N Seek: stats and abilities.">
+<meta property="og:title" content="Drifter | Fight or Flight : Hide N Seek">
+<meta property="og:description" content="You can run, but you can&#x27;t stop bleeding. Drifter in Fight or Flight : Hide N Seek: stats and abilities.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#120f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600&display=swap">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="../index.html"><img class="logo" src="../logo.svg" alt="" width="56" height="36">Fight or Flight <span>:</span> Hide N Seek</a>
+    <a class="link howlink" href="../how-to-play.html">How to play</a>
+    <nav>
+      <a class="link" href="../patch-notes.html">Patch notes</a>
+      <a class="link" href="https://discord.gg/nKmsM5a2TQ" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <a class="crumb" href="../killers.html">&larr; All killers</a>
+    <article class="k">
+      <div class="stage" id="stage">
+        <span class="initial" aria-hidden="true">D</span>
+        <video id="spin" autoplay loop muted playsinline preload="auto" hidden aria-label="Drifter model">
+          <source src="../models/drifter.webm" type="video/webm">
+          <source src="../models/drifter.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h1>Drifter</h1>
+        <div class="meta"><span class="stars" title="Difficulty 4 of 5" aria-label="Difficulty 4 of 5"><b>★★★★</b>★<small>Difficulty</small></span></div>
+        <p class="tagline">You can run, but you can&#x27;t stop bleeding.</p>
+        <ul class="stats"><li><span>Health</span><b>500 / Hider</b></li><li><span>Speed</span><b>600</b></li></ul>
+        <h2 class="abil">Abilities</h2>
+        <ul class="abilities">
+          <li><div class="an">Blood Shards<span class="key">LMB</span></div><p>Drifter fires 5 blood shards from his fingers that spread diagonally. Holding LMB keeps firing until his 12-volley magazine runs out. Reload with R.</p></li>
+          <li><div class="an">Rend<span class="key">RMB</span></div><p>Drifter sends out an X-shaped slash that flies up a short distance. It&#x27;ll also stop at the first Hider or wall it hits. Rend does more damage the closer the target is. When a Hider is hit with Rend, they bleed for 5 seconds, making them lose little health overtime.</p></li>
+          <li><div class="an">Stalker&#x27;s Mark<span class="key">Q</span></div><p>Drifter throws a mark that bursts on impact, dealing little damage to the Hider caught, bleeding them and highlighting them through walls for a period. Pressing Q on marked Hiders will make him appear behind them, ambushing them.</p></li>
+          <li><div class="an">Eternal Night<span class="key">T</span></div><p>After a short cast, every Hider in the vicinity of Drifter is covered in darkness for 10 seconds, limiting their vision, and is highlighted through walls.</p></li>
+          <li><div class="an">Bloodscent<span class="key passive">Passive</span></div><p>Hiders that are isolated with no other Hider near them leave a trail and a heartbeat only Drifter can see and hear. Every Hider he downs increases his fire rate and shard speed by 5%, up to 50%.</p></li>
+        </ul>
+        <div class="over"><p>A relentless tracker that hunts lone Hiders and bleeds everyone else. Blood Shards fires volleys of five shards straight down Drifter&#x27;s crosshair, even while sprinting. Rend sends out an X-shaped slash that deals bonus damage and causes bleeding up close. Stalker&#x27;s Mark bursts where it lands, bleeding and highlighting Hiders, and pressing it again teleports Drifter behind a marked Hider. Eternal Night plunges every Hider in range into darkness while Killers see them through walls. With Bloodscent, lone Hiders leave a blood trail and a heartbeat only Drifter can follow, and every Hider he downs makes his shards faster.</p><p>A predatory Killer built around hunting isolated Hiders, bleed pressure, and snowballing fire rate.</p></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="More killers"><a href="doodlebob.html"><small>Previous</small><b>Doodlebob</b></a><a class="next" href="hellborn.html"><small>Next</small><b>Hellborn</b></a></nav>
+  </main>
+  <script>
+    // Shows the spinning model once its video file exists; otherwise the big initial stays.
+    (function () {
+      var v = document.getElementById("spin");
+      if (!v) return;
+      function show() {
+        v.hidden = false;
+        var i = document.querySelector(".stage .initial");
+        if (i) i.style.visibility = "hidden";
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      v.addEventListener("loadeddata", show);
+      if (v.readyState >= 2) show();
+    })();
+  </script>
+
+  <footer>
+    <p>Fight or Flight : Hide N Seek is a fan-made gamemode for Garry's Mod. Killer names belong to their respective owners and are used here only to describe the content.</p>
+  </footer>
+</div>
+</body>
+</html>
