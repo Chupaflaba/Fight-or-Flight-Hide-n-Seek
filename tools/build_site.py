@@ -385,8 +385,7 @@ PATCHES = [
                     "Phantom Chica 590 to 570",
                 ]},
                 {"name": "Downed killers", "items": [
-                    "A downed killer is stunned for 10 seconds and the round timer loses 90 seconds.",
-                    "He no longer comes back at full pill health: 80% after the first down of a round and 60% after every later one.",
+                    "He no longer comes back at full health: 80% after the first down of a round and 60% after every later one.",
                 ]},
                 {"name": "Herobrine reworked", "items": [
                     "**Spectral Sword (RMB)** replaces Spectral Sight. A diamond sword appears at his side, hovers for a moment, then fires at the point under his crosshair. 20 damage to the first hider it hits, 1.5s cooldown.",
@@ -419,7 +418,7 @@ PATCHES = [
                     "The thrower sees a path line while he winds up.",
                 ]},
                 {"name": "Plushtrap", "items": [
-                    "**R is a Genji-style slash:** dash through players in any direction, even midair. 2 charges, 15 damage to each person cut, 15s recharge per charge.",
+                    "**R is a slash:** dash through players in any direction, even midair. 2 charges, 15 damage to each person cut, 15s recharge per charge.",
                     "A landed pounce is now an arm swipe, and he backflips off the target.",
                     "New roll: a timed crouch makes him tumble at twice the roll speed of other killers.",
                 ]},
@@ -430,6 +429,7 @@ PATCHES = [
                 {"name": "Phantom Bonnie", "items": [
                     "Health is 400 per hider.",
                     "Flight glides on a moment after you let go of the keys.",
+                    "Flying through walls: he is slowed to half speed, and his flight speed build-up drops back, while he is going into or out of a wall or object, with black smoke and a phasing sound. Fully inside or fully outside he flies at normal speed. Thin walls like doors and windows slow him for a moment too.",
                 ]},
                 {"name": "Phantom Chica", "items": [
                     "New gravestone look and ghost child.",
@@ -554,6 +554,16 @@ PATCHES = [
                 {"items": [
                     "Fixed a permanent slow after a self-revive overlapped with a Phase Shift or a ghost's haunt.",
                     "Fixed Obelisk's Shadow Wall often not deploying.",
+                    "Fixed a tase ending and leaving a player flying through walls for good. It gave noclip back after a Tranquilizer sleep or a Blink had already ended it.",
+                    "Fixed a killer staying frozen for good when a tase ran longer than his down-stun.",
+                    "Fixed the Tranquilizer missing targets in melee range, and not hitting killers with a solid body, like the Omnidroid.",
+                    "Fixed outlines blinking, or freezing in their last pose, on players far away.",
+                    "Fixed a killer's swing into a Boxer's guard also counting as a miss, with the miss cooldown, slow and whiff sound on top.",
+                    "Fixed Redrawn Bend-O-Tron not being able to attack a hider he had just grabbed with Rubber Reach.",
+                    "Fixed killer abilities that throw or fire where he looks landing low in third person.",
+                    "Fixed killer footsteps sounding like they came from straight ahead whatever the distance.",
+                    "Fixed the seeker hearing jump thuds from teleports, dashes, climbs and pushes.",
+                    "Fixed the killer menu showing the wrong speed for Phantom Chica.",
                 ]},
             ]},
         ],
