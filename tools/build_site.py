@@ -321,6 +321,244 @@ def role_tag(role):
 # an optional name, optional text and a list of items. `code` in text becomes <code>.
 PATCHES = [
     {
+        "version": "v0.4.0 Beta",
+        "kind": "Major Beta Update",
+        "groups": [
+            {"title": "New content", "subs": [
+                {"name": "New killer: Conquest", "items": [
+                    "A brutal aerial powerhouse. Health 500 per hider, speed 580. His killing blow is a Head Grab.",
+                    "**Viltrum Flight (G):** crouches, shoots into the air and flies freely, building up speed the longer he keeps moving. Press G again to slam down on the spot he is looking at: 40 damage to every hider around the impact, and they are thrown into the air.",
+                    "**Fast Smash (R):** a blitz forward in the direction he is looking, up and down included. A hider he catches is seized and sent flying with a Haymaker. Works in flight too.",
+                    "**Thunderclap (RMB):** a wave of air along his line of sight. It stops at the first wall and damages and blasts away every hider it passes through.",
+                    "**Counter Stance (T):** he braces for a short time at half speed. Any hider who hits him is answered with an instant blitz to behind them and a vicious slap.",
+                    "**Featherfall (passive):** hold SPACE in midair to float down gently and steer at walking speed.",
+                ]},
+                {"name": "New killer: Drifter", "items": [
+                    "A hunter that bleeds hiders. Health 500 per hider, speed 600.",
+                    "**Blood Shards (LMB):** fires 5 shards per volley straight down his crosshair, even while sprinting. 12-volley magazine, reload with R.",
+                    "**Rend (RMB):** an X-shaped slash that flies up to 600 units and stops at the first hider or wall. It hits harder within 300 units (30 damage, 20 beyond), and every hit makes the hider bleed for 5 seconds.",
+                    "**Stalker's Mark (Q):** bursts where it lands, bleeding the hider and highlighting them through walls. Press Q again on a marked hider to appear behind them.",
+                    "**Eternal Night (T):** after a short cast, every hider within 1200 units is covered in darkness for 10 seconds, limiting their vision and highlighting them through walls. 60s cooldown.",
+                    "**Bloodscent (passive):** hiders who are isolated from every other hider leave a blood trail and a heartbeat that only Drifter can see and hear. Every hider he downs gives him +5% fire rate and shard speed, up to +50%.",
+                ]},
+                {"name": "New hider class: Tinkerer", "text": "A mobility class built around launching and grappling. Slightly slower than normal.", "items": [
+                    "**Gust Cannon:** click to fire a strong gust. Everyone in front of you is thrown away, and you are launched the opposite way you aim, so where you aim decides where you go. Holds 4 charges, and each one comes back after 10 seconds.",
+                    "**Whip Hook (G):** throws a whip at what you are looking at (up to 1000 units) and pulls you to it. It only fires when something is in reach, and has a 12s cooldown.",
+                    "**Toolbox:** starts a 7 second Overdrive. Gusts cost no charge and the Whip Hook has no cooldown while it runs. When it ends, the Gust Cannon is full again and the Whip Hook is ready.",
+                ]},
+                {"name": "New: Round results screen", "items": [
+                    "After every round that ends, a results screen shows one card per hider with their player model. Hiders winning plays confetti, and the lights dim when the killer wins.",
+                    "Awards go to the best hider in each stat: The Heavy Hitter (damage to the killer), The Escape Artist (running from the killer), The Giant Slayer (downs on the killer), The Medic (hiders picked up), The Stunner (stuns on the killer), The Last One Standing (killer wins only) and The Marathon Runner (distance run).",
+                    "It stays up for 16 seconds, and is not shown when a round is stopped early.",
+                ]},
+                {"name": "New: Downed and killed feed", "items": [
+                    "A feed at the top right shows when a hider goes down and when a hider dies.",
+                    "Deaths are the loud ones: blood red, with a skull and a slash through the name.",
+                    "Turn it off for yourself with `hns_feed_show 0`.",
+                ]},
+                {"name": "New: Prey Drive", "items": [
+                    "A lunge that lands on a hider on his last down does 5x damage, so it kills him, and the killer's kill sequence plays.",
+                    "Killing a last-down hider with a lunge starts Prey Drive: a deep bell rings from the killer when the lunge lands and a laugh plays when the hider dies.",
+                    "For 10 seconds the killer is 10% faster and sees every living hider through walls. A second execution restarts it.",
+                    "Every living hider sees a PREY DRIVE warning in the top-left corner while it lasts.",
+                ]},
+            ]},
+            {"title": "Killer changes & balance", "subs": [
+                {"name": "Executioners, Pursuers and Anomalies are gone", "text": "**Every killer now has the same lunge.** The role tags are removed from the killer menu.", "items": [
+                    "Hold the primary for 0.2s to lunge (was 0.12s), so a normal click no longer turns into one by accident. A tap is still the quick attack.",
+                    "The lunge speed boost is 1.3x for everyone.",
+                    "A lunge that hits does the killer's normal hit damage, no more 3.5x.",
+                    "A lunge that misses slows you for 1.35s and uses the normal attack cooldown.",
+                    "The plain hit and the kill sequence for the hit that would down a hider are unchanged.",
+                ]},
+                {"name": "Killer run speeds", "items": [
+                    "Slenderman 500 to 525",
+                    "Locust 552 to 575",
+                    "The Omnidroid 570 to 580",
+                    "Warden 555 to 570",
+                    "Doodlebob 575 to 600",
+                    "Hello Neighbor 565 to 570",
+                    "W.Y.S.T 570 to 580",
+                    "Nosey 500 to 520",
+                    "Redrawn Bend-O-Tron 580 to 590",
+                    "The Stalker 460 to 485",
+                    "Phantom Chica 590 to 570",
+                ]},
+                {"name": "Downed killers", "items": [
+                    "A downed killer is stunned for 10 seconds and the round timer loses 90 seconds.",
+                    "He no longer comes back at full pill health: 80% after the first down of a round and 60% after every later one.",
+                ]},
+                {"name": "Herobrine reworked", "items": [
+                    "**Spectral Sword (RMB)** replaces Spectral Sight. A diamond sword appears at his side, hovers for a moment, then fires at the point under his crosshair. 20 damage to the first hider it hits, 1.5s cooldown.",
+                    "**Cursed TNT (G)** is back, without the hider slow. He throws a block of TNT that explodes after a short fuse for 100 damage in a 450 radius. A Spectral Sword passing through it sets it off at once. 25s cooldown.",
+                    "**Noclip Shift (R):** everyone within 1000 units is outlined while he is in noclip, and he can't use the sword or the TNT while in it. 25s cooldown.",
+                    "**Slow Fall (passive)** replaces the clone passive. Hold SPACE in the air to fall slowly.",
+                    "Run speed 590, plain hit 25 damage. Casting slows him down for a moment, and his hit has the new swing animation.",
+                ]},
+                {"name": "Locust", "items": [
+                    "Televisional Pursuit is faster. He gets into the TVs in about half the time (about 1.8s instead of 3.6s), crawls out at double speed, and the TV breaks 2s after he is out.",
+                ]},
+                {"name": "Hellborn", "items": [
+                    "New look: updated textures, with an ember glow and a rim light.",
+                ]},
+                {"name": "Nosey", "items": [
+                    "**Manhack Drone (R)** replaces the manhack swarm. Up to 3 drones follow him through walls and chase hiders within 600 units. A drone gives up after 10s and flies back. Each hit does 35 damage, a drone has 60 health, and hiders' weapons can shoot them down. 30s cooldown.",
+                    "**Drone Command (T):** aim and press to send a drone to guard a spot that only Nosey can see. Look at a drone and press again to call it back at triple speed.",
+                    "Self-Destruct is gone.",
+                ]},
+                {"name": "The Omnidroid", "items": [
+                    "**Triple Laser (G)** replaces Target Lock. His eye charges for 1.8s, then fires 3 beams: 25 damage on a direct hit and 20 to hiders near where it lands. 20s cooldown, and he moves at 25% speed while charging and firing.",
+                    "The camera slides over his right shoulder while the laser charges and fires.",
+                ]},
+                {"name": "Obelisk", "items": [
+                    "**Fog is now the Veil (R):** a veil of darkness fired straight ahead through walls and props. It blinds every hider it passes through and does 15 damage to each. Short wind-up, 15s cooldown.",
+                    "**Shadow Wall** now always goes up, 120 units in front of him. Before, it needed solid walls on both sides and often did nothing.",
+                ]},
+                {"name": "Doodlebob", "items": [
+                    "The bowling ball is a real rolling object now. It rolls over floors and ramps, drops off ledges and bounces off walls, with new effects.",
+                    "The thrower sees a path line while he winds up.",
+                ]},
+                {"name": "Plushtrap", "items": [
+                    "**R is a Genji-style slash:** dash through players in any direction, even midair. 2 charges, 15 damage to each person cut, 15s recharge per charge.",
+                    "A landed pounce is now an arm swipe, and he backflips off the target.",
+                    "New roll: a timed crouch makes him tumble at twice the roll speed of other killers.",
+                ]},
+                {"name": "Kolossos", "items": [
+                    "Rend (F) pounces, grabs the hider and slams them: 20 damage and a 1s daze.",
+                    "New full-body wall jump animation.",
+                ]},
+                {"name": "Phantom Bonnie", "items": [
+                    "Health is 400 per hider.",
+                    "Flight glides on a moment after you let go of the keys.",
+                ]},
+                {"name": "Phantom Chica", "items": [
+                    "New gravestone look and ghost child.",
+                ]},
+                {"name": "Redrawn Bend-O-Tron", "items": [
+                    "He can attack once Rubber Reach (3) has grabbed someone.",
+                ]},
+                {"name": "Hit and miss swings", "items": [
+                    "Slenderman, Locust, Warden, Doodlebob, Hello Neighbor, W.Y.S.T, Nosey, Redrawn Bend-O-Tron, Stalker and Obelisk now swing when they hit. Hello Neighbor chops with his shovel and Doodlebob stabs with his pencil.",
+                    "The Omnidroid sweeps a leg, and Conquest has his own swipe.",
+                    "A miss has its own follow-through: the arm swings on past and the killer stumbles.",
+                ]},
+                {"name": "Climbing", "items": [
+                    "Killers who climb now reach up with their arms one after the other and step up with their legs.",
+                    "Huntsman Spider and the Omnidroid climb turned onto the wall.",
+                    "Climb with the Killer Climb key (hold ALT by default).",
+                ]},
+                {"name": "Trap placing", "items": [
+                    "A killer who sets a trap is slowed for about a second, with a sound and a visual at the spot. The trap needs a moment to arm before it does anything.",
+                ]},
+            ]},
+            {"title": "Ghost changes", "subs": [
+                {"name": "Ghost classes", "text": "Ghost types are now classes, each with one simple ability. Pick yours in the ghost menu under Ghost Type.", "items": [
+                    "**Haunt (LMB, all ghosts):** a tether that drains the hider's health and slows them while the ghost holds on.",
+                    "**Haunter (default):** turns into the haunting orb and flies for 5s. Can't be hit while flying. 20s cooldown.",
+                    "**Shrieker:** Shriek (R) sends out a ring that outlines every hider it passes for 5s. Killers and hiders can both see it. 20s cooldown, and the ghost is slowed while it screams.",
+                    "**Reacher:** Extend (R) shoots the arm out up to 1000 units, hooks a hider and drags them in. 5 damage, 15s cooldown.",
+                    "**Thumper:** Detonate (R) lights a fuse for 2.5s, then explodes: 20 damage in a 260 radius and a push. 20s cooldown.",
+                ]},
+                {"name": "Customization", "items": [
+                    "**Soulmark:** a glowing emblem in the centre of every ghost's chest, with several designs, so friends' ghosts can be told apart.",
+                    "**Hair colour:** a HAIR button next to BODY, EYES and MARK in the ghost menu.",
+                ]},
+            ]},
+            {"title": "Hider class changes", "subs": [
+                {"name": "Boxer", "items": [
+                    "**Weave (R) replaces Footwork.** A 0.8s dodge: he bends out of the way and killers' attacks and abilities miss him. Explosions and splash still hit. 2 charges, one comes back every 15s.",
+                    "A killer who attacks you with his primary mid-weave is countered with a quick jab that stuns him for 2s.",
+                    "While weaving you move at walk speed at most and can't attack or block. R drops your guard and starts the weave.",
+                    "**Perfect block** (a hit within 0.2s of raising the guard) costs no block bar and no longer stuns, but both players are nudged back. Each perfect block takes 1.5s off Weave's recharge.",
+                    "A killer whose swing hits your guard has to wait as if he had landed a hit, plus 0.5s.",
+                    "New weave animation.",
+                ]},
+                {"name": "Recon", "items": [
+                    "The radar (T) no longer has skill checks. A bar fills in about 4 seconds, then you see the killer through walls for 10 seconds. 5s cooldown after.",
+                ]},
+            ]},
+            {"title": "Items & weapons", "subs": [
+                {"name": "Minigun", "items": [
+                    "Does 1 more damage to pills at every range: 4 up to 200 units, 3 up to 500, 2 beyond.",
+                ]},
+                {"name": "RPG", "items": [
+                    "The rocket flies at 0.8x speed and the draw is 0.8x speed.",
+                    "The blast does 2 damage to other players and 5 to the shooter, and throws the shooter if the blast can see them (rocket jump). Killers lose pill health from it.",
+                ]},
+                {"name": "Taser", "items": [
+                    "The cable reaches 450 units, half of that while the owner is downed.",
+                    "A tase that ends no longer gives noclip back to a player who is no longer in that state.",
+                ]},
+                {"name": "Tranquilizer", "items": [
+                    "The injection reaches from your eyes to the nearest point of the target, so someone in melee range can no longer be out of reach.",
+                    "It also hits killers whose body is solid, like the Omnidroid.",
+                ]},
+            ]},
+            {"title": "Down & revive system", "subs": [
+                {"items": [
+                    "Reviving takes 5 seconds (was 6).",
+                    "Willpower lasts 8 seconds after being picked up by another hider (was 5). A green aura shows on him, now also on hiders in pill forms, and a yellow cover drains off his health bar.",
+                    "A hider on his last down (the black and white screen) now looks injured to everyone: hunched over, limping, with a hand at his stomach.",
+                    "A hider on his last down leaks a trail of blood in his own blood colour, such as the Alien's yellow-green. Hiders who are hidden on purpose leave no trail.",
+                ]},
+            ]},
+            {"title": "Versus mode", "subs": [
+                {"items": [
+                    "Hiders start earning points after 1:15 (30s grace + 45s) instead of 1:30. Classic comp mode stays at 1:30.",
+                    "The versus round timer is 60s shorter than a regular round.",
+                    "The survival bonus is 10 points for every heart left.",
+                    "`!extend` adds 30s to the grace period once per round, and the first point moves back by the same amount.",
+                    "The killer can't use abilities, attacks or reload until the grace period ends.",
+                    "Ghosts do not see hiders through walls in versus.",
+                ]},
+            ]},
+            {"title": "General gameplay", "subs": [
+                {"name": "Outlines", "items": [
+                    "Hiders see each other through walls in cyan while the round runs, fading with distance.",
+                    "Hiders see killers and deployed ghosts in red, not through walls. Killers see hiders in red at half that range.",
+                    "Killers see their ghosts through walls, and ghosts out on the field see hiders through walls.",
+                    "A player who is hidden on purpose has no outline: Phase Shift, the Rogue's camo bubble, and killers who cloak or go underground.",
+                    "Every highlight a killer's ability puts on hiders is now the same red glow, and hiders no longer see those highlights on each other. Night vision stays green.",
+                    "Both outline colours can be changed on the main menu's Settings page.",
+                    "Outlines no longer blink or freeze on far away players.",
+                ]},
+                {"name": "High ping", "items": [
+                    "Hit and miss slows, the lunge boost and speed changes are sent to the killer's own screen ahead of time, so it no longer runs ahead and snaps back.",
+                    "Many killer abilities are predicted on the killer's screen, including Phantom Foxy, Phantom Mangle, Rolling Giant, Plushtrap, Kolossos, the Omnidroid, Conquest and Phantom Bonnie.",
+                    "Hit forgiveness is more generous, with up to 0.3s of lag compensation.",
+                    "Hider movement is predicted too: dash, wall pogo, the dodge roll, Blink, the grapple hook and the Whip Hook.",
+                    "The AWP scope shows at once, and the Deagle's and Minigun's recoil no longer shakes on ping.",
+                    "A predicted dash no longer plays its sound a burst of times.",
+                ]},
+                {"name": "Sound and animation", "items": [
+                    "Killer footsteps are heard from about 640 units and come from where the killer is, instead of a loud, centred sound that carried across the map.",
+                    "The jump thuds the seeker hears only count real jumps and falls, not teleports, dashes, climbs or pushes.",
+                    "Killer animations are smoother, and ability animations stay in sync with the server.",
+                ]},
+                {"name": "Aiming", "items": [
+                    "Killer abilities that throw or fire where he looks now aim from where the camera really is, so they land where the crosshair points in third person.",
+                ]},
+            ]},
+            {"title": "UI & menu improvements", "subs": [
+                {"items": [
+                    "The main menu has the new Fight or Flight logo, a Controls page and a Settings page.",
+                    "A tip along the bottom of the main menu: 45 short tips for hiders, killers and ghosts, in a random order.",
+                    "Ability keys can be changed on the KEYS tab of the killer menu and the hider class menu, and are saved per killer. The keys written on HUDs and in menu texts follow the change.",
+                    "New Shoulder Camera key (middle mouse by default) switches the third person camera between normal and over the shoulder.",
+                    "Settings: Ally and Enemy Outline Colour, and Potato Mode, a single switch that turns graphics down for more FPS. The map is drawn flat grey, so players stand out more.",
+                    "The killer menu has Drifter and Conquest, and no more role tags.",
+                    "The dash no longer plays the first-person arm animation, and its Settings row is gone.",
+                ]},
+            ]},
+            {"title": "Fixes", "subs": [
+                {"items": [
+                    "Fixed a permanent slow after a self-revive overlapped with a Phase Shift or a ghost's haunt.",
+                    "Fixed Obelisk's Shadow Wall often not deploying.",
+                ]},
+            ]},
+        ],
+    },
+    {
         "version": "v0.3.0 Beta",
         "kind": "Major Beta Update and Overhaul",
         "groups": [
